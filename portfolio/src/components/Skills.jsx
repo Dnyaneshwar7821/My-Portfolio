@@ -1,122 +1,57 @@
-import { motion } from "framer-motion";
+import { useState } from "react"
+import { Braces, Database, GraduationCap, Award, Layers, Bot, Wrench, ShieldCheck } from "lucide-react"
+import { Link } from "react-router-dom"
+import { certificates, education } from "../data/profile"
+import projects from "../data/Projects"
+import { SectionTitle } from "./Common"
+import GithubActivity from "./GithubActivity"
 
-const Skills = () => {
-  const frontend = [
-    "React.js",
-    "JavaScript",
-    "HTML5",
-    "CSS3",
-    "Tailwind CSS",
-    "Bootstrap",
-  ];
+const skills = [
+  [Braces, "Languages", ["Java 8 & 17", "JavaScript", "TypeScript", "Python", "SQL"], "I use Java for Spring services and JavaScript for React apps. I’ve also worked on a Next.js chatbot in TypeScript and debugged its Python backend.", [1, 2]],
+  [ShieldCheck, "Backend & security", ["Spring Boot", "Spring Security", "JPA", "Hibernate", "JWT", "RBAC", "REST APIs", "JDBC", "Maven"], "I build APIs that check both what a user can do and which records they can access, from individual applications to an entire school.", [0, 1, 2]],
+  [Layers, "Web & mobile", ["React", "Next.js", "React Native", "Expo", "HTML", "CSS", "Tailwind CSS", "Bootstrap"], "I’ve built learner apps for web and mobile, responsive reporting screens and role-specific task dashboards.", [0, 2, 3]],
+  [Bot, "AI & speech", ["Groq", "Gemini", "Speech recognition", "Text-to-speech", "Chatbot training"], "I’ve connected speech recognition and audio playback to a conversational tutor, and used Gemini to identify gaps between a résumé and a job description.", [0, 1]],
+  [Database, "Data & deployment", ["MySQL", "PostgreSQL", "Neon", "Docker", "Render", "Vercel"], "I’ve modelled attendance records in MySQL and worked on a multi-tenant PostgreSQL application deployed with Docker.", [0, 2]],
+  [Wrench, "Tools & testing", ["Git", "GitHub", "Postman", "pytest", "API testing", "Regression testing"], "I’ve tested chatbot interactions on WhatsApp and the web, documented reproducible defects and worked with teammates to verify fixes.", []],
+]
 
-  const backend = [
-    "Java",
-    "Spring Boot",
-    "REST APIs",
-    "Hibernate",
-    "JWT Authentication",
-    "JPA",
-  ];
-
-  const tools = [
-    "MySQL",
-    "GitHub",
-    "Postman",
-    "Render",
-    "Railway",
-    "Vercel",
-    "Docker",
-    "VS Code",
-  ];
-
-  return (
-    <section
-      id="skills"
-      className="py-24 px-6 bg-gradient-to-b from-slate-950 to-black text-white"
-    >
-      <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          <h2 className="text-5xl font-black text-center mb-6">Skills</h2>
-
-          <p className="text-center text-gray-400 text-lg mb-16">
-            Technologies and tools I use for full-stack development.
-          </p>
-        </motion.div>
-
-        <div className="grid lg:grid-cols-3 gap-8">
-          {/* Frontend */}
-          <motion.div
-            initial={{ opacity: 0, y: 60 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="bg-white/5 backdrop-blur-xl border border-white/10 p-8 rounded-3xl shadow-2xl hover:scale-105 transition-all duration-500"
-          >
-            <h3 className="text-3xl font-bold mb-8 text-blue-400">Frontend</h3>
-
-            <div className="flex flex-wrap gap-4">
-              {frontend.map((skill) => (
-                <span
-                  key={skill}
-                  className="bg-blue-500/10 border border-blue-500/20 text-blue-300 px-5 py-3 rounded-2xl font-medium hover:bg-blue-500 hover:text-white transition-all duration-300 cursor-pointer"
-                >
-                  {skill}
-                </span>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* Backend */}
-          <motion.div
-            initial={{ opacity: 0, y: 60 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1 }}
-            className="bg-white/5 backdrop-blur-xl border border-white/10 p-8 rounded-3xl shadow-2xl hover:scale-105 transition-all duration-500"
-          >
-            <h3 className="text-3xl font-bold mb-8 text-green-400">Backend</h3>
-
-            <div className="flex flex-wrap gap-4">
-              {backend.map((skill) => (
-                <span
-                  key={skill}
-                  className="bg-green-500/10 border border-green-500/20 text-green-300 px-5 py-3 rounded-2xl font-medium hover:bg-green-500 hover:text-white transition-all duration-300 cursor-pointer"
-                >
-                  {skill}
-                </span>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* Tools */}
-          <motion.div
-            initial={{ opacity: 0, y: 60 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2 }}
-            className="bg-white/5 backdrop-blur-xl border border-white/10 p-8 rounded-3xl shadow-2xl hover:scale-105 transition-all duration-500"
-          >
-            <h3 className="text-3xl font-bold mb-8 text-orange-400">
-              Tools & Platforms
-            </h3>
-
-            <div className="flex flex-wrap gap-4">
-              {tools.map((skill) => (
-                <span
-                  key={skill}
-                  className="bg-orange-500/10 border border-orange-500/20 text-orange-300 px-5 py-3 rounded-2xl font-medium hover:bg-orange-500 hover:text-white transition-all duration-300 cursor-pointer"
-                >
-                  {skill}
-                </span>
-              ))}
-            </div>
-          </motion.div>
+export default function Skills() {
+  const [selected, setSelected] = useState(0)
+  const [Icon, name, stack, detail, related] = skills[selected]
+  return <div className="wrap">
+    <section id="skills" className="section" tabIndex={-1}>
+      <SectionTitle tag="04 / Toolkit">Technical skills</SectionTitle>
+      <div className="skill-layout">
+        <div className="skill-choices" role="group" aria-label="Skill categories">
+          {skills.map(([Logo, label], i) => <button key={label} onClick={() => setSelected(i)} aria-pressed={i === selected}>
+            <Logo size={19} />{label}
+          </button>)}
+        </div>
+        <div className="skill-detail" aria-live="polite" key={name}>
+          <Icon className="accent" size={34} />
+          <h3>{name}</h3>
+          <p>{detail}</p>
+          <ul className="tags">{stack.map(t => <li key={t}>{t}</li>)}</ul>
+          <div className="related">
+            {related.map(i => <Link to={"/projects/" + projects[i].id} className="text-link" key={i}>{projects[i].title} ↗</Link>)}
+          </div>
         </div>
       </div>
     </section>
-  );
-};
-
-export default Skills;
+    <section className="section learning">
+      <div>
+        <h3><GraduationCap /> Education</h3>
+        {education.map(([degree, college, year, score]) => <div className="record" key={degree}>
+          <h4>{degree}</h4><p>{college}</p><span className="meta">{year} · {score}</span>
+        </div>)}
+      </div>
+      <div>
+        <h3><Award /> Certifications</h3>
+        {certificates.map(([title, institution]) => <div className="record" key={title}>
+          <h4>{title}</h4><p>{institution} · 2026</p>
+        </div>)}
+      </div>
+    </section>
+    <GithubActivity />
+  </div>
+}

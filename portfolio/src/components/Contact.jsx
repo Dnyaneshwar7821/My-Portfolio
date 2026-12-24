@@ -1,21 +1,67 @@
-const Contact = () => {
-  return (
-    <section
-      id="contact"
-      className="py-20 px-6 bg-black text-white text-center"
-    >
-      <h2 className="text-4xl font-bold mb-6">Contact</h2>
+import { useState } from "react"
+import { ArrowUpRight, Check, Copy, Mail } from "lucide-react"
+import { SectionTitle, Socials } from "./Common"
+import { person } from "../data/profile"
 
-      <p className="text-lg mb-4">dnyaneshwaralgule2003@gmail.com</p>
+const delivery = import.meta.env.VITE_CONTACT_DELIVERY === "true"
 
-      <p className="max-w-2xl mx-auto text-gray-300 leading-7">
-        I am actively seeking opportunities as a Java Full Stack Developer where
-        I can apply my skills in Spring Boot, React.js, REST APIs, and MySQL to
-        build scalable and secure web applications while continuously growing as
-        a software engineer.
-      </p>
-    </section>
-  );
-};
+export default function Contact() {
+  const [status, setStatus] = useState("")
+  const [copy, setCopy] = useState("")
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(person.email)
+      setCopy("Email copied")
+    } catch { setCopy("Select the email address to copy it.") }
+    setTimeout(() => setCopy(""), 3000)
+  }
 
-export default Contact;
+  async function submit(event) {
+    event.preventDefault()
+    const form = event.currentTarget
+    const data = Object.fromEntries(new FormData(form))
+    if (!data.name.trim() || !data.message.trim()) return setStatus("Please include your name and message.")
+    if (!delivery) {
+      const body = data.message + "\n\n" + data.name + "\n" + data.email
+      window.location.href = "mailto:" + person.email + "?subject=" + encodeURIComponent(data.subject || "Portfolio enquiry") + "&body=" + encodeURIComponent(body)
+      setStatus("Finish sending in your email app. If it didn’t open, you can copy my address.")
+      return
+    }
+    setStatus("Sending…")
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data),
+        signal: AbortSignal.timeout(12000),
+      })
+      if (!response.ok || !(await response.json()).sent) throw new Error("Unavailable")
+      form.reset()
+      setStatus("Thanks for getting in touch. Your message was sent.")
+    } catch {
+      setStatus("Couldn’t send your message. Please email me directly.")
+    }
+  }
+
+  return <section id="contact" className="section contact" tabIndex={-1}>
+    <div className="wrap contact-grid">
+      <div>
+        <SectionTitle tag="05 / Contact">Let’s talk</SectionTitle>
+        <p>Looking for a Java developer, or curious about a project? I’d love to hear from you.</p>
+        <div className="email-row">
+          <a href={"mailto:" + person.email}>{person.email}</a>
+          <button className="icon-button" onClick={copyEmail} aria-label="Copy email address">{copy === "Email copied" ? <Check /> : <Copy />}</button>
+        </div>
+        <small role="status">{copy}</small>
+        <Socials />
+      </div>
+      <form className="contact-form" onSubmit={submit}>
+        <label>Name<input name="name" autoComplete="name" required maxLength={90} placeholder="Your name" /></label>
+        <label>Email<input type="email" name="email" autoComplete="email" required maxLength={254} placeholder="you@example.com" /></label>
+        <label className="full">Subject<input name="subject" maxLength={120} placeholder="What’s on your mind?" /></label>
+        <label className="full">Message<textarea required name="message" rows={4} maxLength={delivery ? 3500 : 850} placeholder="Tell me a little about it…" /></label>
+        <input hidden name="website" autoComplete="off" tabIndex={-1} />
+        <button className="button primary" disabled={status === "Sending…"}>{delivery ? "Send message" : "Open email draft"}{delivery ? <ArrowUpRight size={18} /> : <Mail size={18} />}</button>
+        <small role="status">{status || (!delivery && "Opens your email app to send.")}</small>
+      </form>
+    </div>
+  </section>
+}

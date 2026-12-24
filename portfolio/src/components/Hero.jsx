@@ -1,89 +1,63 @@
-import profile from "../assets/profile.png";
-import { motion } from "framer-motion";
+import { ArrowDownRight, Mail, MapPin } from "lucide-react"
+import { FaJava } from "react-icons/fa6"
+import { SiReact, SiSpringboot, SiDocker, SiPostgresql, SiTypescript, SiSpring } from "react-icons/si"
+import portrait from "../assets/black-suit.webp"
+import { person } from "../data/profile"
+import { Socials } from "./Common"
 
-const Hero = () => {
-  return (
-    <section className="min-h-screen bg-gradient-to-br from-slate-950 via-black to-blue-950 text-white flex items-center px-6 overflow-hidden pt-24">
-      <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20 items-center">
-        <motion.div
-          initial={{ opacity: 0, x: -80 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1 }}
-        >
-          <p className="text-blue-400 uppercase tracking-[5px] font-semibold mb-6 text-sm">
-            Welcome To My Portfolio
-          </p>
+const stack = [
+  [FaJava, "Java"], [SiSpringboot, "Spring Boot"], [SiReact, "React"],
+  [SiTypescript, "TypeScript"], [SiPostgresql, "PostgreSQL"], [SiDocker, "Docker"],
+]
 
-          <h1 className="text-5xl md:text-7xl font-black leading-tight mb-6">
-            Hi, I'm
-            <br />
-            <span className="text-blue-400">Dnyaneshwar</span>
-            <br />
-            Algule
-          </h1>
+function Portrait() {
+  return <div className="portrait">
+    <div className="portrait-art">
+      <img src={portrait} width="984" height="1599" fetchPriority="high" alt={person.name} />
+    </div>
+    <div aria-hidden="true">
+      <div className="orbit orbit-a" />
+      <div className="orbit orbit-b" />
+      <i className="float-tile java"><FaJava /></i>
+      <i className="float-tile react"><SiReact /></i>
+      <i className="float-tile spring"><SiSpring /></i>
+      <span className="cross c-one">+</span><span className="cross c-two">+</span>
+      <span className="cross c-three">+</span>
+    </div>
+  </div>
+}
 
-          <h2 className="text-2xl md:text-3xl font-semibold text-gray-300 mb-8">
-            Java Full Stack Developer
-          </h2>
+export default function Hero() {
+  function lightGrid(event) {
+    if (event.pointerType !== "mouse") return
+    const hero = event.currentTarget
+    const bounds = hero.getBoundingClientRect()
+    hero.style.setProperty("--x", event.clientX - bounds.left + "px")
+    hero.style.setProperty("--y", event.clientY - bounds.top + "px")
+  }
 
-          <p className="text-gray-400 text-base leading-7 max-w-md mb-10">
-            Java Full Stack Developer with a B.E. in Computer Engineering,
-            focused on building scalable full-stack web applications using
-            Spring Boot, React.js, and MySQL. Strong in REST API development,
-            JWT authentication, responsive UI design, and end-to-end application
-            development.
-          </p>
-
-          <div className="flex flex-wrap gap-5 mb-10">
-            <a
-              href="#projects"
-              className="bg-blue-500 hover:bg-blue-600 transition-all duration-300 px-8 py-4 rounded-2xl font-semibold shadow-2xl"
-            >
-              View Projects
-            </a>
-
-            <a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noreferrer"
-              className="border border-white/30 hover:bg-white hover:text-black transition-all duration-300 px-8 py-4 rounded-2xl font-semibold"
-            >
-              Resume
-            </a>
+  return <>
+    <section className="hero" id="home" tabIndex={-1} aria-labelledby="intro" onPointerMove={lightGrid}>
+      <div className="grid-light" aria-hidden="true" />
+      <div className="wrap hero-inner">
+        <div className="hero-copy">
+          <div className="availability"><i />Available for work</div>
+          <h1 id="intro">Dnyaneshwar<br />Algule<span className="accent">.</span></h1>
+          <p className="role">{person.role}</p>
+          <p className="intro">I build web and mobile apps with Java, Spring Boot and React, from job trackers to AI voice tutors.</p>
+          <div className="actions">
+            <a className="button primary" href="#projects">View projects <ArrowDownRight size={19} /></a>
+            <a className="button" href="#contact"><Mail size={18} /> Let’s talk</a>
           </div>
-
-          <div className="flex gap-4 flex-wrap text-sm text-gray-300">
-            <span className="bg-white/10 px-4 py-2 rounded-full">Java</span>
-            <span className="bg-white/10 px-4 py-2 rounded-full">React.js</span>
-            <span className="bg-white/10 px-4 py-2 rounded-full">
-              Spring Boot
-            </span>
-            <span className="bg-white/10 px-4 py-2 rounded-full">MySQL</span>
-            <span className="bg-white/10 px-4 py-2 rounded-full">
-              REST APIs
-            </span>
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1 }}
-          className="flex justify-center relative"
-        >
-          <div className="absolute w-[420px] h-[420px] bg-blue-500/30 blur-3xl rounded-full"></div>
-
-          <div className="relative bg-white/10 backdrop-blur-2xl p-5 rounded-full border border-white/20 shadow-2xl">
-            <img
-              src={profile}
-              alt="profile"
-              className="w-80 h-80 md:w-[420px] md:h-[420px] rounded-full object-cover border-4 border-blue-400"
-            />
-          </div>
-        </motion.div>
+          <div className="social-line"><Socials /><span className="location"><MapPin size={16} /> {person.location}</span></div>
+        </div>
+        <Portrait />
       </div>
     </section>
-  );
-};
-
-export default Hero;
+    <div className="stack-band">
+      <ul className="wrap stack-list" aria-label="Core technologies">
+        {stack.map(([Icon, label]) => <li key={label}><Icon aria-hidden="true" />{label}</li>)}
+      </ul>
+    </div>
+  </>
+}

@@ -1,0 +1,121 @@
+.projects { background: color-mix(in srgb, var(--panel) 48%, var(--bg)); border-bottom: 1px solid var(--border) }
+.work-header, .study-tools, .card-bottom, .step, .next-project { display: flex; gap: 24px; align-items: center; justify-content: space-between; flex-wrap: wrap }
+.work-header { margin-bottom: 44px; align-items: end }
+.switches { display: flex; gap: 5px; flex-wrap: wrap }
+.switches button { display: inline-flex; align-items: center; gap: 7px; font-size: .87rem; padding: 9px 16px; color: var(--muted); font-weight: 550; border: 1px solid transparent; border-radius: 24px }
+.switches button:hover { color: var(--accent) }
+.switches button[aria-pressed="true"] { background: var(--wash); border-color: color-mix(in srgb, var(--accent) 43%, transparent); color: var(--accent) }
+.project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px }
+.project-card { min-width: 0; background: var(--panel); border: 1px solid var(--border); border-radius: 20px; display: flex; flex-direction: column; overflow: hidden; animation: appear .4s ease-out; transition: border-color .25s }
+.project-card:hover { border-color: var(--strong) }
+.project-card.feature { grid-column: 1/-1; display: grid; grid-template-columns: 1.08fr 1fr }
+.project-card .cover { display: block; overflow: hidden }
+.cover:focus-visible { outline-offset: -4px }
+.project-body { padding: clamp(22px, 2.1vw, 35px); display: flex; flex: 1; flex-direction: column }
+.project-body h3 { margin: 10px 0 14px }
+.project-body p { font-size: .94rem; margin-bottom: 22px }
+.card-bottom { margin-top: auto; gap: 12px }
+.card-bottom .text-link { padding: 10px 0 }
+.project-links { display: flex; margin-right: -8px }
+.project-links .icon-button { color: var(--muted) }
+.project-links .icon-button:hover { color: var(--accent) }
+.feature .project-body { padding: clamp(32px,4vw,64px) }
+.feature .meta { color: var(--accent) }
+.feature h3 { font-size: clamp(2rem,3.4vw,3.5rem); margin-block: 18px }
+.feature p { font-size: 1.035rem }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px }
+.tags li { font-size: .8rem; padding: 5px 11px; color: var(--muted); border: 1px solid var(--border); background: var(--elevated); border-radius: 7px }
+.preview, .voice-art { isolation: isolate; display: grid; place-items: center; position: relative; overflow: hidden; container-type: inline-size }
+.cover .preview { aspect-ratio: 1.49 }
+.preview { background: radial-gradient(circle at 78% 0%, var(--color, #8592fe), transparent 80%), linear-gradient(145deg,#293e60,#070b14) }
+.preview.attendify { --color: #50dbb6 }
+.preview.sprintboard { --color: #b28bf3 }
+.frame { position: relative; width: 86%; border-radius: 2cqw; border: 1px solid #ffffff45; overflow: hidden; box-shadow: 0 2cqw 8cqw #09102177; background: #111622; transition: transform .5s }
+.frame::before { content: ""; display: block; height: 4cqw; background: radial-gradient(circle at 2.5cqw 50%,#8992a3 .52cqw,transparent .58cqw),radial-gradient(circle at 4.4cqw 50%,#8992a3 .52cqw,transparent .58cqw),radial-gradient(circle at 6.3cqw 50%,#8992a3 .52cqw,transparent .58cqw) }
+.frame img { width: 100% }
+.cover .frame { transform: translateY(3%) rotate(-3deg) }
+.cover:hover .frame { transform: scale(1.05) }
+.voice-art { height: 100%; min-height: 300px; color: white; background: radial-gradient(ellipse 58% 68% at 53% 43%, #7069ea70, transparent), radial-gradient(ellipse 65% 100% at 95% 15%,#00b6ca42, transparent),linear-gradient(140deg,#0f162a,#21164b 68%, #120e26) }
+.ripples { position: absolute; inset: 0; background: repeating-radial-gradient(circle at 50% 44%, transparent 0,transparent calc(6cqw - 1px), #95bfff29 6cqw); mask-image: radial-gradient(ellipse,#000,transparent 92%) }
+.voice-orb {
+  position: absolute; top: 44%; left: 50%; translate: -50% -50%; border-radius: 100%;
+  width: min(30cqw,225px); aspect-ratio: 1; display: grid; place-items: center; z-index: 1;
+  background: radial-gradient(circle at 42% 45%,#3523aa,transparent 54%),linear-gradient(145deg,#6af3f6 8%,#5855ff 35%,#281465 66%,#d68dff);
+  box-shadow: inset 0 0 14px #adfff6, inset 6px 18px 40px #767eff, 0 0 46px #817cffad;
+  transition: scale .35s;
+}
+.cover:hover .voice-orb { scale: 1.06 }
+.voice-orb svg { width: 48%; height: 48%; stroke-width: 1.55 }
+.sound-wave { position: absolute; inset: 31% 0 43%; display: flex; justify-content: space-between; align-items: center; mask-image: linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent) }
+.sound-wave i { width: .68%; border-radius: 12px; background: linear-gradient(#6ffffd,#bb98ff); animation: wave 2s infinite alternate ease-in-out }
+@keyframes wave { from { transform: scaleY(.5) } to { transform: scaleY(1.06) } }
+.wordmark { position: absolute; top: 74%; font: 720 clamp(1.4rem,4.7cqw,2.7rem)/1.15 var(--font); letter-spacing: -.05em }
+.wordmark b { color: #7afff7 }
+.study { max-width: 1040px; padding: 48px 0 65px }
+.study-head { padding: clamp(45px, 6vw, 84px) 0 16px }
+.study h1 { margin: 14px 0 25px; font-size: clamp(2.6rem,8.4vw,6.2rem) }
+.study-head .lead { max-width: 820px; margin-bottom: 32px }
+.study-tools { margin-bottom: 20px }
+.study .preview, .study .voice-art { border-radius: 20px; min-height: 320px; height: clamp(340px,56vw,700px) }
+.study .frame { max-width: min(92%,850px); width: 78% }
+.study .frame::before { height: 2.8cqw }
+.study .preview.mobile .frame { width: min(68%, 275px, 24vw); min-width: 142px; border: 5px solid #070912; border-radius: 25px }
+.study .preview.mobile .frame::before { display: none }
+.enlarge {
+  position: absolute; inset: auto 14px 14px auto; display: grid; place-items: center;
+  width: 42px; height: 42px; background: #090f1c; color: white; border: 1px solid #ffffff5c; border-radius: 12px;
+}
+.enlarge:hover { color: var(--fill); transform: translateY(-3px) }
+.study .voice-art { height: clamp(320px,47vw,545px) }
+.study .voice-orb { width: min(30cqw,192px) }
+.study-copy { max-width: 740px; margin: clamp(64px,9vw,104px) auto }
+.study h2 { font-size: clamp(2rem,3.7vw,2.9rem) }
+.study-copy .lead { font-size: clamp(1.16rem,1.7vw,1.38rem); margin: 24px 0 46px; color: var(--muted) }
+.study-copy h3 { margin: 34px 0 12px; font-size: 1.37rem }
+.study-copy p { font-size: 1.07rem }
+.architecture { padding: clamp(22px,4vw,54px); border: 1px solid var(--border); background: var(--panel); border-radius: 22px; margin-bottom: 70px }
+.flow { display: grid; grid-template-columns: repeat(4,1fr); position: relative; gap: 22px; margin: 36px 0 28px }
+.flow::before { content: ""; height: 1px; background: var(--strong); position: absolute; top: 50%; left: 5%; right: 5% }
+.flow button { position: relative; padding: 20px 8px; background: var(--elevated); border: 1px solid var(--border); border-radius: 12px; font-weight: 620 }
+.simulation { margin-top: 24px }
+.flow button svg { margin: 0 auto 12px }
+.flow button span { font: .78rem var(--mono); color: var(--sub); margin-right: 4px }
+.flow button[data-reached="true"] { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, transparent) }
+.flow button[data-reached="true"]::after { content: ""; background: var(--accent); position: absolute; top: 50%; left: 100%; width: 24px; height: 2px; transform-origin: left; animation: connect .3s ease-out }
+@keyframes connect { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+.flow button:hover { border-color: var(--accent) }
+.flow button[aria-pressed="true"], .flow button[aria-pressed="true"] span { background: var(--fill); border-color: transparent; color: #061310 }
+.step p { flex: 1 1 350px; min-height: 4rem; animation: appear .3s ease-out }
+.next-project { padding-top: 30px; border-top: 1px solid var(--border); font: 650 clamp(1.5rem,3vw,2.1rem) var(--font); letter-spacing: -.04em; justify-content: flex-end; gap: 12px }
+.next-project span { margin-right: auto }
+.next-project:hover { color: var(--accent) }
+.missing { padding-block: 22vh }
+.missing h1 { margin-bottom: 40px }
+@media (max-width: 1000px) {
+  .project-grid { grid-template-columns: repeat(2,1fr) }
+  .project-card.feature { grid-template-columns: 1fr 1.1fr }
+  .project-card:only-child:not(.feature) { grid-column: span 2; max-width: 540px }
+}
+@media (max-width: 780px) {
+  .study .preview.mobile { height: clamp(464px,142vw,620px) }
+  .study .preview.mobile .frame { width: min(67%,252px) }
+  .project-card.feature { display: flex }
+  .cover .voice-art { aspect-ratio: 1.5; min-height: 250px }
+  .work-header { margin-bottom: 26px }
+  .switches button { padding: 8px 12px; font-size: .82rem }
+  .feature .project-body { padding: 26px }
+  .flow { grid-template-columns: 1fr 1fr; gap: 12px }
+  .flow::before, .flow button::after { display: none }
+  .study .preview:not(.mobile) { min-height: 0; height: auto; aspect-ratio: 1.47 }
+  .study .frame { width: 91% }
+}
+@media (max-width: 650px) {
+  .project-grid { grid-template-columns: 1fr }
+  .project-card:only-child:not(.feature) { grid-column: auto }
+  .switches { gap: 2px }
+  .switches button { padding: 8px; font-size: .79rem }
+  .study-tools .switches button { padding-inline: 14px }
+  .next-project span { width: 100% }
+  .next-project { justify-content: flex-start }
+  .study-copy p { font-size: 1rem }
+}

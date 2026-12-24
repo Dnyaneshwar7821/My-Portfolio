@@ -1,0 +1,96 @@
+.section.about, #skills { border-top: 0 }
+@media (prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline: view()) {
+    .section-title, .record, .timeline li, .study-copy > div {
+      animation: enter-view linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+    @keyframes enter-view {
+      from { opacity: .7; transform: translateY(12px) }
+      to { opacity: 1; transform: translateY(0) }
+    }
+  }
+}
+.about p + p { margin-top: 18px }
+.about .text-link { margin-top: 26px }
+.job h3 { margin: 14px 0 8px }
+.job > p { color: var(--accent); font-weight: 560 }
+.timeline { margin: 35px 0 0 }
+.timeline li { position: relative; padding: 5px 0 31px 60px }
+.timeline li::before { content: ""; position: absolute; top: 38px; left: 19px; width: 1px; height: calc(100% - 38px); background: var(--strong) }
+.timeline li:last-child::before { display: none }
+.timeline li > span { position: absolute; top: 0; left: 0; border: 1px solid var(--border); display: grid; place-items: center; color: var(--accent); width: 39px; height: 39px; border-radius: 50%; background: var(--wash) }
+.timeline p { margin-top: 8px }
+.job .text-link { margin-left: 60px }
+.skill-layout { display: grid; grid-template-columns: 32% 1fr; gap: 6%; margin-top: 46px }
+.skill-choices { display: grid; gap: 6px; align-content: start }
+.skill-choices button { display: flex; align-items: center; gap: 14px; text-align: left; border-radius: 10px; padding: 16px 18px; font-weight: 550; color: var(--muted); border: 1px solid transparent }
+.skill-choices button:hover { color: var(--fg) }
+.skill-choices button[aria-pressed="true"] { background: var(--wash); color: var(--accent); border-color: var(--border) }
+.skill-detail { display: flex; flex-direction: column; align-items: flex-start; border: 1px solid var(--border); background: radial-gradient(circle at top right,var(--wash),transparent 55%),var(--panel); padding: clamp(26px,3.5vw,52px); border-radius: 20px; animation: appear .32s ease-out }
+.skill-detail h3 { margin: 22px 0 14px }
+.skill-detail p { max-width: 620px; margin-bottom: 22px }
+.related { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: auto }
+.learning, .contact-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9% }
+.learning h3, .github-head h3 { display: flex; align-items: center; gap: 14px; margin-bottom: 30px }
+.learning h3 svg { color: var(--accent) }
+.record { padding: 23px 0; border-top: 1px solid var(--border) }
+.record p { margin: 6px 0 }
+.github-block { margin-bottom: clamp(70px,8vw,120px); border-radius: 20px; border: 1px solid var(--border); padding: clamp(24px,3.5vw,50px); background: var(--panel) }
+.github-head, .repo, .repo span { display: flex; align-items: center; gap: 10px }
+.github-head { flex-wrap: wrap; justify-content: space-between; margin-bottom: 30px }
+.github-head h3 { margin-bottom: 0 }
+.repo { border-top: 1px solid var(--border); gap: 28px; padding: 17px 0; color: var(--muted); font-size: .85rem }
+.repo:hover { color: var(--accent) }
+.repo strong { margin-right: auto; font-weight: 590; font-size: 1rem; overflow-wrap: anywhere }
+.repo span { gap: 6px; white-space: nowrap }
+.repo span:last-of-type { width: 90px }
+.section.contact { background: radial-gradient(ellipse 42% 82% at 0% 70%,var(--wash),transparent), var(--panel) }
+.contact-grid { grid-template-columns: 43% 1fr; gap: 7% }
+.contact h2 { font-size: clamp(3.3rem,6vw,5.55rem) }
+.contact .section-title + p { max-width: 420px; margin-top: 24px; font-size: 1.08rem }
+.email-row { display: flex; align-items: center; gap: 7px; font-weight: 580; font-size: clamp(.9rem,1.4vw,1.14rem); letter-spacing: -.025em; color: var(--accent); margin-top: 19px }
+.email-row a { overflow-wrap: anywhere }
+.email-row a:hover { text-decoration: underline }
+.email-row button { color: var(--muted) }
+.contact small { display: block; color: var(--muted); font-size: .81rem; min-height: 28px }
+.contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 21px 16px; align-content: start; align-items: center }
+.contact-form label { display: grid; min-width: 0; gap: 9px; font-size: .89rem; font-weight: 540 }
+.contact-form .full { grid-column: 1/-1 }
+.contact-form input, .contact-form textarea { border: 1px solid var(--strong); border-radius: 10px; background: var(--bg); padding: 13px 15px; font-size: 1rem; font-weight: 400; resize: vertical; width: 100%; min-width: 0 }
+.contact-form .button { justify-self: start; white-space: nowrap; font-size: .88rem; padding-inline: 16px }
+.contact-form small { min-height: 0 }
+footer { border-top: 1px solid var(--border) }
+.foot, .shortcut { display: flex; align-items: center; gap: 24px; color: var(--muted) }
+.foot { padding-block: 32px }
+.foot .monogram { color: var(--fg) }
+.foot .monogram svg { width: 48px }
+.foot small { margin-right: auto }
+.foot .icon-button { border-color: var(--border) }
+.shortcut { gap: 10px; font-size: .86rem }
+.shortcut:hover { color: var(--accent) }
+kbd { font: .77rem var(--mono); border: 1px solid var(--strong); padding: 4px 9px; border-radius: 6px }
+@media (max-width: 950px) {
+  .contact-grid, .skill-layout { grid-template-columns: 1fr; gap: 36px }
+  .skill-choices { display: flex; flex-wrap: wrap }
+  .skill-choices button { font-size: .86rem; padding: 12px; gap: 7px }
+  .skill-layout { margin-top: 32px; gap: 20px }
+  .learning { gap: 5% }
+  .repo { gap: 15px }
+}
+@media (max-width: 680px) {
+  .learning { grid-template-columns: 1fr; gap: 28px }
+  .section.learning { padding-bottom: 42px }
+  .learning h3 { margin-bottom: 20px }
+  .skill-choices button { padding: 10px 9px; font-size: .8rem }
+  .repo { display: grid; grid-template-columns: auto auto 1fr auto; gap: 8px 16px; font-size: .78rem }
+  .repo strong { grid-column: 1/4; font-size: .94rem }
+  .repo > svg { grid-column: 4; grid-row: 1 }
+  .timeline li { padding-left: 48px }
+  .job .text-link { margin-left: 48px }
+  .foot { gap: 14px }
+  .shortcut { display: none }
+  .foot small { font-size: .78rem }
+  .contact-form { grid-template-columns: 1fr; gap: 16px }
+}
