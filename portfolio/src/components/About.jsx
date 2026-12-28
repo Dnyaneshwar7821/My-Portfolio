@@ -1,40 +1,44 @@
-import { ArrowUpRight, AudioLines, Bot, FileText, TestTubeDiagonal } from "lucide-react"
-import { Link } from "react-router-dom"
-import { person } from "../data/profile"
-import { SectionTitle } from "./Common"
-
-const work = [
-  [AudioLines, "SpeakMate AI", "I built the learner-facing web and mobile apps and Spring Boot APIs for a platform where students can practise speaking English with an AI tutor."],
-  [Bot, "Conversational AI", "I improved the RSL chatbot’s conversation flow with Next.js and TypeScript, debugged its Python backend and trained chatbots for client services."],
-  [TestTubeDiagonal, "Testing across channels", "I tested multilingual replies, context retention and payment flows on WhatsApp and the web. I used Postman and pytest to check APIs and worked with the team on fixes."],
-]
+import { ArrowUpRight, GraduationCap } from "lucide-react"
+import Link from "next/link"
+import { education, person } from "../data/profile"
+import { PageHeading, NextPage, Socials } from "./Common"
+import LocalTime from "./LocalTime"
 
 export default function About() {
-  return <div className="wrap">
-    <section id="about" className="section split about" tabIndex={-1}>
-      <SectionTitle tag="01 / Profile">About me</SectionTitle>
+  return <div className="wrap subpage">
+    <section className="about">
       <div>
-        <p className="lead">I’m a developer based in Pune who likes working on both sides of an API.</p>
-        <p>After graduating in Computer Engineering from MES Wadia College in 2025, I started building tools for tasks I knew firsthand, like keeping track of job interviews.</p>
-        <p>At RSL Solution, I worked on a different kind of conversation. I built tools that let English learners speak to an AI tutor and hear a reply on their phone or computer.</p>
-        <a className="text-link" href={person.resume} target="_blank" rel="noreferrer"><FileText size={17} /> View résumé <ArrowUpRight size={16} /></a>
+        <PageHeading label="About me">Hi, I’m Dnyaneshwar</PageHeading>
+        <p className="lead">I’m a Java full stack developer in Pune who likes working on both sides of an API.</p>
+        <p>After graduating in Computer Engineering from MES Wadia College in 2025, I started building tools for tasks I knew firsthand. Keeping track of job interviews became <Link href="/projects/hireorbit">HireOrbit</Link>.</p>
+        <p>At RSL Solution, I worked on a different kind of conversation. I built web and mobile tools for <Link href="/projects/speakmate">SpeakMate AI</Link> so English learners could practise speaking with a tutor and hear a reply.</p>
+        <div className="actions">
+          <a className="button primary" href={person.resume} target="_blank" rel="noreferrer">View résumé <ArrowUpRight size={17} /></a>
+          <Socials />
+        </div>
       </div>
+      <figure className="portrait">
+        <img src="/portrait.webp" alt={person.name + " in a black suit and tie"} width="984" height="1599" />
+        <figcaption><LocalTime /></figcaption>
+      </figure>
     </section>
-    <section id="experience" className="section split" tabIndex={-1}>
-      <SectionTitle tag="02 / Career">Experience</SectionTitle>
-      <div className="job">
-        <span className="meta">Jun – Dec 2026 &nbsp; / &nbsp; Pune, India</span>
-        <h3>Software Developer Intern</h3>
-        <p>RSL Solution Pvt. Ltd.</p>
-        <ul className="timeline">
-          {work.map(([Icon, heading, detail]) => <li key={heading}>
-            <span><Icon size={19} /></span>
-            <h4>{heading}</h4>
-            <p>{detail}</p>
-          </li>)}
-        </ul>
-        <Link className="text-link" to="/projects/speakmate">Explore SpeakMate AI <ArrowUpRight size={17} /></Link>
-      </div>
+    <section className="education reveal">
+      <h2>Education<span className="accent">.</span></h2>
+      <ol>
+        {education.map(([degree, college, year, score]) => <li key={degree} className="reveal">
+          <GraduationCap /><div><p className="meta">{year}</p>
+          <h3>{degree}</h3><p>{college}</p></div><strong>{score}</strong>
+        </li>)}
+      </ol>
     </section>
+    <section className="principles reveal">
+      <p className="kicker">How I build</p>
+      <div>{[
+        ["01","Start with the task","I built HireOrbit around the moment an interview changes the status of a job application.","hireorbit"],
+        ["02","Design for interruptions","A learner can keep practising when a model is unavailable. SpeakMate has a fallback response path.","speakmate"],
+        ["03","Protect the history","I used soft deletion in Attendify so a change to a student record preserves earlier reports.","attendify"],
+      ].map(([n,label,detail,id])=><Link key={id} href={"/projects/"+id+"?view=developer"}><span>{n} ↗</span><h3>{label}</h3><p>{detail}</p></Link>)}</div>
+    </section>
+    <NextPage to="/experience">Experience</NextPage>
   </div>
 }

@@ -3,6 +3,7 @@ import { github } from "./profile.js"
 const projects = [
   {
     id: "speakmate",
+    live: "https://speakmate-ai-web-frontend.vercel.app/",
     title: "SpeakMate AI",
     category: "AI · Web & mobile",
     filters: ["Full stack", "AI", "Mobile"],
@@ -50,6 +51,12 @@ const projects = [
   },
   {
     id: "attendify",
+    flow: [
+      ["Faculty", "A faculty member marks a student’s attendance for a subject in the React dashboard."],
+      ["Access", "The authenticated Spring Boot endpoint separates faculty actions from administrator controls."],
+      ["Record", "The service validates the request and the repository saves the attendance record in MySQL."],
+      ["Report", "Reports can use the attendance history even after a student or subject has been soft deleted."],
+    ],
     title: "Attendify",
     category: "Full stack · Education",
     filters: ["Full stack"],
@@ -68,6 +75,12 @@ const projects = [
   },
   {
     id: "sprintboard",
+    flow: [
+      ["Task", "A team member changes the status of an assigned task in the React interface."],
+      ["Context", "React Context keeps the task list and dashboard in sync with the new status."],
+      ["Storage", "Browser local storage preserves the prototype’s data across page reloads."],
+      ["Views", "Managers see the team overview. Contributors see their assignments. These views simulate roles in the browser."],
+    ],
     title: "SprintBoard",
     category: "Frontend · Productivity",
     filters: ["Frontend"],

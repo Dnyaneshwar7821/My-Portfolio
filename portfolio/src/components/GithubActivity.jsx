@@ -37,7 +37,7 @@ export default function GithubActivity() {
   }, [])
   return <section className="github-block" ref={box}>
     <div className="github-head">
-      <h3><FaGithub />{repos ? "Recently pushed" : "Code on GitHub"}</h3>
+      <h2><FaGithub />{repos ? "Recently pushed" : "Code on GitHub"}</h2>
       <a href={github} target="_blank" rel="noreferrer" className="text-link">@{person.github} <ArrowUpRight size={17} /></a>
     </div>
     {(repos || fallback).map(repo => <a className="repo" key={repo.name} href={repo.html_url} target="_blank" rel="noreferrer">

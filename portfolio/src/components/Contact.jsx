@@ -1,9 +1,12 @@
+import dynamic from "next/dynamic"
 import { useState } from "react"
 import { ArrowUpRight, Check, Copy, Mail } from "lucide-react"
-import { SectionTitle, Socials } from "./Common"
+import LocalTime from "./LocalTime"
+import { PageHeading, Socials } from "./Common"
 import { person } from "../data/profile"
 
-const delivery = import.meta.env.VITE_CONTACT_DELIVERY === "true"
+const Globe = dynamic(()=>import("./Globe"),{ssr:false})
+const delivery = process.env.NEXT_PUBLIC_CONTACT_DELIVERY === "true"
 
 export default function Contact() {
   const [status, setStatus] = useState("")
@@ -41,17 +44,18 @@ export default function Contact() {
     }
   }
 
-  return <section id="contact" className="section contact" tabIndex={-1}>
+  return <section className="subpage contact">
     <div className="wrap contact-grid">
       <div>
-        <SectionTitle tag="05 / Contact">Let’s talk</SectionTitle>
+        <PageHeading label="Contact">Let’s talk</PageHeading>
         <p>Looking for a Java developer, or curious about a project? I’d love to hear from you.</p>
         <div className="email-row">
           <a href={"mailto:" + person.email}>{person.email}</a>
           <button className="icon-button" onClick={copyEmail} aria-label="Copy email address">{copy === "Email copied" ? <Check /> : <Copy />}</button>
         </div>
         <small role="status">{copy}</small>
-        <Socials />
+        <div className="connections"><Socials /><LocalTime /></div>
+        <Globe/>
       </div>
       <form className="contact-form" onSubmit={submit}>
         <label>Name<input name="name" autoComplete="name" required maxLength={90} placeholder="Your name" /></label>
