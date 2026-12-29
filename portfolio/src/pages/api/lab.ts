@@ -2,11 +2,12 @@ import type {NextApiRequest, NextApiResponse} from "next"
 
 export default async function trace(req:NextApiRequest,res:NextApiResponse){
   res.setHeader("Cache-Control","no-store")
+  const host=process.env.LAB_URL || (process.env.NODE_ENV!=="production" ? "http://127.0.0.1:8086" : "")
+  if(req.method==="GET") return res.json({configured:Boolean(host)})
   if(req.method!=="POST")return res.status(405).end()
   const role = req.body?.role
   if(!["JAVA","REACT","FULL_STACK"].includes(role) || Object.keys(req.body).length!==1)
     return res.status(400).json({error:"Choose a sample role."})
-  const host=process.env.LAB_URL || (process.env.NODE_ENV!=="production" ? "http://127.0.0.1:8086" : "")
   if(host) {
     try {
       const response=await fetch(new URL("/applications",host),{

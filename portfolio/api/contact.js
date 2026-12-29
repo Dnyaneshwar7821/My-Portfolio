@@ -3,6 +3,10 @@ import { person } from "../src/data/profile.js"
 
 export default async function contact(req, res) {
   const { RESEND_API_KEY, CONTACT_FROM } = process.env
+  if (req.method === "GET") {
+    res.setHeader("Cache-Control", "no-store")
+    return res.json({ ready: Boolean(RESEND_API_KEY && CONTACT_FROM) })
+  }
   if (req.method !== "POST") return res.status(405).end()
   if (!RESEND_API_KEY || !CONTACT_FROM) return res.status(503).end()
   if (!req.headers["content-type"]?.startsWith("application/json")) return res.status(415).end()

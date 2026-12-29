@@ -3,6 +3,8 @@ import { github } from "./profile.js"
 const projects = [
   {
     id: "speakmate",
+    action: "Try a café conversation",
+    contribution: "I built the web and mobile lessons, speech evaluation and Spring Boot APIs as part of the RSL team.",
     live: "https://speakmate-ai-web-frontend.vercel.app/",
     title: "SpeakMate AI",
     category: "AI · Web & mobile",
@@ -27,6 +29,12 @@ const projects = [
   },
   {
     id: "hireorbit",
+    action: "Record an interview",
+    contribution: "I connected the React pipeline to a Spring Boot service that checks ownership and recalculates each application’s status.",
+    source: [
+      ["Interview service","hireorbit/src/main/java/com/hireorbit/service/InterviewRoundService.java"],
+      ["Ownership tests","hireorbit/src/test/java/com/hireorbit/SecurityOwnershipTests.java"],
+    ],
     title: "HireOrbit",
     category: "Full stack · AI",
     filters: ["Full stack", "AI"],
@@ -51,11 +59,17 @@ const projects = [
   },
   {
     id: "attendify",
+    action: "Take roll call",
+    contribution: "I built role-specific dashboards and mapped attendance records to students, subjects and faculty in MySQL.",
+    source: [
+      ["Attendance model","attendify/src/main/java/com/tka/edutrack/api/entity/AttendanceRecord.java"],
+      ["Student service","attendify/src/main/java/com/tka/edutrack/api/service/StudentService.java"],
+    ],
     flow: [
       ["Faculty", "A faculty member marks a student’s attendance for a subject in the React dashboard."],
       ["Access", "The authenticated Spring Boot endpoint separates faculty actions from administrator controls."],
       ["Record", "The service validates the request and the repository saves the attendance record in MySQL."],
-      ["Report", "Reports can use the attendance history even after a student or subject has been soft deleted."],
+      ["Report", "The report links the class to its students through the attendance_students join table. Removing a link changes who appears in that report."],
     ],
     title: "Attendify",
     category: "Full stack · Education",
@@ -69,12 +83,18 @@ const projects = [
     challenge: "Faculty need a quick way to mark a class. Administrators need to maintain subjects, users and records without losing the history behind reports.",
     decisions: [
       ["Different roles, different tools", "I separated faculty workflows for marking and reporting from administrator controls for users, subjects and school-wide records."],
-      ["Preserving attendance history", "I used relational mappings for students and attendance records, with soft deletion for students, subjects and users so earlier records remain connected."],
+      ["One class, many students", "A student appears in many classes. I modelled that relationship with a join table. The current student service removes those links on deletion. Archiving a student instead would preserve the original register."],
       ["From register to report", "The React interface uses authenticated Spring Boot endpoints. A controller, service and repository layer keep validation and database access separate."],
     ],
   },
   {
     id: "sprintboard",
+    action: "Switch team views",
+    contribution: "I built the React task board, including shared state, assignment filters and browser storage.",
+    source: [
+      ["Role filters","src/pages/TasksPage.jsx"],
+      ["Task context","src/context/TaskContext.jsx"],
+    ],
     flow: [
       ["Task", "A team member changes the status of an assigned task in the React interface."],
       ["Context", "React Context keeps the task list and dashboard in sync with the new status."],

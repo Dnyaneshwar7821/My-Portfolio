@@ -11,11 +11,20 @@
 .frame { position: relative; width: 86%; border-radius: 2cqw; border: 1px solid #ffffff45; overflow: hidden; box-shadow: 0 2cqw 8cqw #09102177; background: #111622; transition: transform .5s }
 .frame::before { content: ""; display: block; height: 4cqw; background: radial-gradient(circle at 2.5cqw 50%,#8992a3 .52cqw,transparent .58cqw),radial-gradient(circle at 4.4cqw 50%,#8992a3 .52cqw,transparent .58cqw),radial-gradient(circle at 6.3cqw 50%,#8992a3 .52cqw,transparent .58cqw) }
 .frame img { width: 100% }
-.study .preview { border-radius: 20px; min-height: 320px; height: clamp(340px,60vw,700px) }
-.study .frame { max-width: min(92%,850px); width: 78% }
-.study .frame::before { height: 2.8cqw }
-.study .preview.mobile .frame { width: min(68%, 275px, 24vw); min-width: 142px; border: 5px solid #070912; border-radius: 25px }
-.study .preview.mobile .frame::before { display: none }
+.gallery { view-transition-name:var(--case); min-width:0; display:flex; flex-direction:column-reverse; gap:12px }
+.gallery .work-header {margin:0; gap:6px;justify-content:center}
+.gallery .meta {font-size:.7rem}
+.gallery .switches button {font-size:.8rem;padding:8px 12px}
+.gallery .preview { border-radius:22px; height:clamp(330px,32vw,395px) }
+.gallery .frame { width:91%; border-radius:10px }
+.gallery .frame:before {height:3.4cqw}
+.gallery .preview:is(.tablet,.mobile) .frame { width:auto; height:92%; border:5px solid #16192a; border-radius:15px; }
+.gallery .preview:is(.tablet,.mobile) img {height:100%; width:auto; max-height:none; border-radius:0}
+.gallery .preview:is(.tablet,.mobile) .frame:before { display:none }
+.gallery .preview.mobile .frame { aspect-ratio:780/1688 }
+.gallery .preview.tablet .frame { aspect-ratio:820/1100 }
+.gallery .preview.hireorbit {--color:#559bff}
+.gallery .preview.speakmate {--color:#bb86ff}
 .enlarge {
   position: absolute; inset: auto 14px 14px auto; display: grid; place-items: center;
   width: 42px; height: 42px; background: #090f1c; color: white; border: 1px solid #ffffff5c; border-radius: 12px;
@@ -52,7 +61,22 @@
 .spotlight h2 { font-size: clamp(2rem,4.3vw,4rem); margin-bottom: 18px }
 .spotlight h2 + p { min-height: 5.25em }
 .spotlight .button { margin-top: 24px }
-.spotlight img { height: 100%; width: 100%; object-fit: cover; grid-area: 1/2; mask-image: linear-gradient(90deg,transparent,black 24%); animation: zoom .8s var(--ease) }
+.spotlight img {width:93%;grid-area:1/2; transform:perspective(1200px) rotateY(-7deg);border-radius:14px;box-shadow:0 24px 50px #090f2329;animation:zoom .8s var(--ease)}
+.spotlight {background:linear-gradient(110deg,var(--panel) 30%,var(--wash));padding-block:18px}
+.filters {margin:-10px 0 26px}
+.projects.subpage {padding-top:clamp(28px,3vw,44px)}
+.projects .page-heading {margin-bottom:30px}
+.projects .page-heading h1 {font-size:clamp(2.4rem,5vw,4.4rem)}
+.showcase .slides {margin-top:16px}
+.lab + .source-links {margin-top:36px}
+.showcase {margin-bottom:46px}
+.walkthrough {background:var(--panel); border:1px solid var(--border); border-radius:22px;overflow:hidden}
+.walkthrough :is(.architecture,.example) {border:0;margin:0;border-radius:0;animation:appear .4s var(--ease)}
+.walkthrough-toggle,.source-links {display:flex;gap:16px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--border);padding:18px clamp(20px,4vw,54px);font-size:.9rem}
+.walkthrough-toggle {justify-content:space-between;background:var(--wash);color:var(--muted)}
+.source-links {margin-top:24px;padding:22px 0 0}
+.source-links a {font-size:.87rem}
+[data-project=speakmate] {--fill:#6135c5}
 @keyframes zoom { from { opacity: .2; scale: 1.12 } }
 .slides, .slide-choice, .work-header, .study-tools, .step { display: flex; align-items: center; gap: 15px }
 .slides { margin: 22px 0 68px; justify-content: space-between }
@@ -67,12 +91,10 @@
 .study-head { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 5%; margin: 48px 0 58px }
 .study-head h1 { font-size: clamp(2.5rem,5.3vw,4.6rem); margin: 12px 0 18px }
 .study-head .tags { margin: 23px 0 }
-.study-head img { border-radius: 24px; animation: appear .7s .12s var(--ease) backwards }
+.study-head .ownership {margin-top:14px; border-left:2px solid var(--accent); padding-left:15px;font-size:.93rem;color:var(--fg)}
 .study-content, .frame { animation: appear .5s var(--ease) }
 .study-copy .text-link { margin-top: 30px }
-.gallery { margin-top: 58px }
-.study .preview.mobile { height: clamp(464px,55vw,690px) }
-.study .preview.mobile .frame { width: min(67%,250px,21vw) }
+
 @media (max-width: 1020px) {
   .slides { gap: 8px }
   .slide-choice { padding: 8px; gap: 9px; font-size: .83rem }
@@ -85,7 +107,17 @@
   .slide-choice span { display: none }
   .slide-choice[aria-pressed="true"] { border-color: var(--accent) }
   .spotlight { grid-template-columns: 1fr }
-  .spotlight img { grid-area: 1/1; height: clamp(175px,52vw,320px); mask-image: linear-gradient(black 80%,transparent) }
+  .spotlight img {grid-area:1/1;width:87%; max-width:440px;justify-self:center;transform:none;box-shadow:0 8px 24px #09102125}
+  .gallery .preview {height:clamp(232px,68vw,438px)}
+  .gallery .preview:is(.mobile,.tablet) {height:clamp(300px,92vw,438px)}
+  .gallery .meta {display:none}
+  .gallery .switches button {padding-inline:8px}
+  .study-head .gallery {grid-row:2}
+  .study-head .ownership {font-size:.86rem}
+  .study-head {grid-template-columns:minmax(0,1fr)}
+  .spotlight {padding-top:24px;padding-bottom:0}
+  .projects .filters button {padding-inline:7px;font-size:.78rem}
+  .walkthrough-toggle {gap:10px}
   .spotlight > div { grid-area: 2/1; padding: 20px 24px 28px }
   .spotlight .kicker { margin-bottom: 8px }
   .spotlight h2 { margin-bottom: 12px }
@@ -94,13 +126,8 @@
   .switches { gap: 2px }
   .switches button { padding: 9px 11px; font-size: .82rem }
   .study-head { grid-template-columns: 1fr; gap: 24px; margin: 30px 0 }
-  .study-head img { width: 100%; max-height: 330px; object-fit: cover }
-  .study .preview.mobile { height: clamp(464px,142vw,620px) }
-  .study .preview.mobile .frame { width: min(65%,252px) }
   .flow { grid-template-columns: 1fr 1fr; gap: 12px }
   .flow::before, .flow button::after { display: none }
-  .study .preview:not(.mobile) { min-height: 0; height: auto; aspect-ratio: 1.47 }
-  .study .frame { width: 91% }
   .study-copy p { font-size: 1rem }
 }
 @media (max-width: 620px) {

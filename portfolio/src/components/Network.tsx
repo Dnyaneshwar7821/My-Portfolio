@@ -1,3 +1,4 @@
+import "@xyflow/react/dist/style.css"
 import {ReactFlow,Background,Controls, Position} from "@xyflow/react"
 import Link from "next/link"
 import { useState } from "react"
@@ -14,8 +15,8 @@ const technology: [string,number,number,string,string,string][]=[
   ["MySQL",232,308,"MySQL stores the attendance history used in reports.","attendify","Attendify"],
   ["PostgreSQL",425,308,"SpeakMate uses PostgreSQL for its multi-school platform.","speakmate","SpeakMate AI"],
 ]
-export default function Network(){
-  const [focus,select]=useState(3)
+export default function Network({initial}:{initial:number}){
+  const [focus,select]=useState(initial)
   const still=useStudio(s=>s.still)
   const [name,,,detail,id,project]=technology[focus]
   const nodes=technology.map(([label,x,y],i)=>({id:String(i),data:{label},position:{x,y},sourcePosition:Position.Bottom,targetPosition:Position.Top,selected:focus===i}))
@@ -23,16 +24,16 @@ export default function Network(){
     id:a+"-"+b,source:String(a),target:String(b),animated:!still && [a,b].includes(focus),
     style:{stroke:[a,b].includes(focus)?"var(--accent)":"var(--strong)",strokeWidth:2},
   }))
-  return <>
+  return <div className="skill-network">
     <div className="network"><ReactFlow nodes={nodes} edges={edges} onNodeClick={(_,n)=>select(Number(n.id))}
-      fitView nodesDraggable={false} zoomOnScroll={false} minZoom={.24} maxZoom={1.7}>
+      fitView nodesDraggable={false} zoomOnScroll={false} panOnDrag={false} preventScrolling={false} minZoom={.24} maxZoom={1.7}>
       <Background/><Controls showInteractive={false}/>
     </ReactFlow></div>
     <div className="map-detail" aria-live="polite">
       <select aria-label="Explore technology" value={focus} onChange={e=>select(Number(e.target.value))}>
         {technology.map(([label],i)=><option value={i} key={label}>{label}</option>)}
       </select>
-      <p>{name} · {detail}</p><Link className="text-link" href={"/projects/"+id+"?view=developer"}>{project} ↗</Link>
+      <p>{name} · {detail}</p><Link className="text-link" href={"/projects/"+id+"?view=developer&step="+[1,1,3,3,2,3,3,2,4,2][focus]+"#example"}>{project} ↗</Link>
     </div>
-  </>
+  </div>
 }

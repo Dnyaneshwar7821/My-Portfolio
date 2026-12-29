@@ -1,13 +1,32 @@
 import type { AppProps } from "next/app"
 import Head from "next/head"
-import { useEffect } from "react"
-import { MotionConfig, motion } from "motion/react"
+import localFont from "next/font/local"
+import { useEffect, useRef } from "react"
 import Navbar from "../components/Navbar"
 import Footer from "../components/Footer"
-import { restorePreferences, useStudio } from "../store"
+import { restorePreferences } from "../store"
 import { pages, person, github } from "../data/profile"
 import projects from "../data/Projects"
 import "../index.css"
+
+const body = localFont({
+  src: "../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
+  weight: "100 900",
+  display: "swap",
+})
+
+const heading = localFont({
+  src: "../../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2",
+  weight: "300 700",
+  display: "swap",
+})
+
+const signature = localFont({
+  src: "../../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2",
+  style: "italic",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
+})
 
 const site = "https://dnyaneshwar-algule.vercel.app"
 
@@ -18,22 +37,34 @@ export default function Studio({Component, pageProps, router}: AppProps) {
   const title = path === "/" ? person.name + " | " + person.role + " in Pune" :
     (project?.title || page?.name || "Page not found") + " — " + person.name
   const detail = project?.summary || page?.description || title
-  const { still, toggleMotion, mode } = useStudio()
+  const lastPath = useRef(path)
   useEffect(restorePreferences, [])
   useEffect(() => {
     const legacy = pages.find(p => "#" + p.name.toLowerCase() === location.hash)
     if (path === "/" && legacy) void router.replace(legacy.path)
-    document.getElementById("main")?.focus({preventScroll:true})
+    if (lastPath.current !== path && !location.hash) {
+      document.getElementById("main")?.focus({preventScroll:true})
+    }
+    lastPath.current = path
   }, [path]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  return <MotionConfig reducedMotion={still ? "always" : "never"}>
+  return <>
     <Head>
+      <style>{`
+        #__next {
+          font-family: ${body.style.fontFamily}, Arial, sans-serif;
+          --font: ${heading.style.fontFamily}, Arial, sans-serif;
+          --serif: ${signature.style.fontFamily}, Georgia, serif;
+        }
+      `}</style>
       <title>{title}</title>
       <meta name="description" content={detail} />
       <meta property="og:title" content={title} />
       <meta property="og:type" content="website" />
       <meta property="og:description" content={detail} />
-      <meta property="og:image" content={site + (project ? "/projects/" + project.id + "-art.webp" : "/social.jpg")} />
+      <meta property="og:image" content={site + (project ? "/projects/" + project.id + ".webp" : "/social.jpg")} />
+      <meta property="og:url" content={site + path} />
+      <meta property="og:image:alt" content={project ? project.title + " application preview" : person.name + " · " + person.role} />
       <meta name="twitter:card" content="summary_large_image" />
       <link rel="canonical" href={site + path} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify({
@@ -43,11 +74,10 @@ export default function Studio({Component, pageProps, router}: AppProps) {
     <a className="skip-link" href="#main">Skip to content</a>
     <Navbar />
     <main tabIndex={-1} id="main">
-      <motion.div className="page" key={path} initial={still ? false : {opacity:0.4,y:mode==="Explorer"?32:12}}
-        animate={{opacity:1,y:0}} transition={{duration:still?0:.42,ease:[.22,.68,.25,1]}}>
+      <div className="page" key={path}>
         <Component {...pageProps} />
-      </motion.div>
+      </div>
     </main>
-    <Footer still={still} toggleMotion={toggleMotion} />
-  </MotionConfig>
+    <Footer />
+  </>
 }

@@ -178,3 +178,30 @@ kbd { font: .77rem var(--mono); border: 1px solid var(--strong); padding: 4px 9p
   .foot .motion-control span { display: none }
   .foot .motion-control { width: 34px }
 }
+
+.journey {margin-block:clamp(54px,7vw,104px)}
+.journey [role=group] {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:30px 0 24px}
+.journey button {position:relative;padding:18px 8px 6px 0;text-align:left;font:600 clamp(1rem,2vw,1.45rem)/1.35 var(--font);color:var(--muted);border-top:1px solid var(--strong)}
+.journey button:before {content:"";position:absolute;width:12px;height:12px;background:var(--bg);border:2px solid currentColor;border-radius:50%;top:-7px;left:0}
+.journey button[aria-pressed=true],.journey button:hover {color:var(--accent);border-color:currentColor}
+.journey button[aria-pressed=true]:before {background:var(--accent);box-shadow:0 0 0 6px var(--wash)}
+.journey button small {display:block;font:500 .82rem var(--mono);margin-bottom:8px}
+.journey [aria-live],.work-example {padding:clamp(18px,2.8vw,36px);background:var(--wash);border-radius:18px;animation:appear .45s var(--ease);margin-bottom:22px}
+.journey p,.work-example p {max-width:68ch;margin-top:10px}
+.journey .text-link {margin-top:20px}
+.work-example h3 {font-size:1.35rem}
+@media(max-width:760px){
+  .bio {display:contents}
+  .about .page-heading {margin-bottom:0}
+  .about .portrait {grid-row:2;max-width:305px}
+  .about {gap:14px}
+  .about .actions,.about p+p {margin-top:6px}
+  .journey button {font-size:.9rem}
+  .journey button small {font-size:.68rem;min-height:30px}
+}
+.footer-cta {display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 20px;padding-top:40px;font:600 clamp(1.6rem,3.2vw,3rem)/1.25 var(--font);letter-spacing:-.04em}
+.footer-cta a {font:italic 400 1.25em var(--serif);color:var(--accent)}
+.footer-cta a:hover {transform:translateX(5px)}
+.contact-form .actions .text-link {font-size:.85rem}
+.cv-links a:hover,.cv-project a:hover {text-decoration:underline}
+@media print{.cv-project{break-inside:avoid}.cv section:has(.cv-project){break-inside:auto}}

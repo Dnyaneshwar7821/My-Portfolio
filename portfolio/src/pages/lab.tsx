@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import { useRouter } from "next/router"
 import Link from "next/link"
 import { ArrowRight, Play, Pause, RotateCcw, Send } from "lucide-react"
 import { PageHeading, NextPage } from "../components/Common"
@@ -15,8 +16,22 @@ const steps = [
   ["Database","The service reads the row by ID, then rolls the transaction back. No sample record is retained."],
   ["Response","React displays the returned stage and database engine. Each submission starts a new, independent example."],
 ]
+const source="https://github.com/Dnyaneshwar7821/My-Portfolio/blob/main/portfolio/backend/src/"
+const invalidSteps=[
+  ["React","This test sends a sample role outside the allowed list."],
+  ["HTTP","The portfolio API rejects the role and returns 400 before it can reach the Java service. No database call is needed."],
+]
 type Result={source:string,row:{id:string,role:string,stage:string,database:string,retained:boolean}}
 export default function Lab(){
+  const invalid=useRouter().query.scenario==="invalid"
+  return <RequestLab key={String(invalid)} invalid={invalid}/>
+}
+
+function RequestLab({invalid}:{invalid:boolean}){
+  const router=useRouter()
+  const [configured,configure]=useState<boolean|null>(null)
+  const [rejected,reject]=useState(false)
+  const route=invalid ? invalidSteps : steps
   const [role,setRole]=useState("JAVA")
   const [step,select]=useState(0)
   const [playing,play]=useState(false)
@@ -25,16 +40,31 @@ export default function Lab(){
   const [error,setError]=useState(false)
   const still=useStudio(s=>s.still)
   useEffect(()=>{
-    if(!playing)return
-    const timer=setTimeout(()=>{if(step===steps.length-2)play(false);select(step+1)},1700)
+    const controller=new AbortController()
+    fetch("/api/lab",{signal:controller.signal}).then(r=>r.json()).then(info=>configure(info.configured)).catch(()=>{})
+    return ()=>controller.abort()
+  },[])
+  useEffect(()=>{
+    if(!playing || step>=route.length-1)return
+    const timer=setTimeout(()=>{if(step===route.length-2)play(false);select(step+1)},1700)
     return ()=>clearTimeout(timer)
-  },[playing,step])
+  },[playing,step,route])
   function go(i:number){play(false); select(i)}
+  function scenario(test:boolean){
+    if(test===invalid)return
+    void router.replace(test?"/lab?scenario=invalid":"/lab",undefined,{shallow:true,scroll:false})
+  }
+  const payload={role:invalid?"UNKNOWN":role}
   async function send(){
-    setBusy(true); setData(null); setError(false); go(0)
+    setBusy(true); reject(false);setData(null); setError(false); go(0)
     try{
-      const response=await fetch("/api/lab",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({role}),signal:AbortSignal.timeout(9000)})
-      if(!response.ok)throw Error()
+      const response=await fetch("/api/lab",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),signal:AbortSignal.timeout(9000)})
+      if(invalid && response.status===400){
+        const problem=await response.json()
+        if(problem.error!=="Choose a sample role.")throw Error()
+        reject(true);go(1);return
+      }
+      if(!response.ok || invalid)throw Error()
       setData(await response.json())
       play(!still)
     }catch{setError(true)}
@@ -43,37 +73,49 @@ export default function Lab(){
   return <div className="subpage wrap">
     <PageHeading label="Engineering Lab">Follow a request</PageHeading>
     <p className="lab-intro">Send a sample job application. Step through the code path and inspect the returned record. Each run is temporary.</p>
+    <div className="switches" role="group" aria-label="Test scenario">
+      <button disabled={busy} aria-pressed={!invalid} onClick={()=>scenario(false)}>Valid application</button>
+      <button disabled={busy} aria-pressed={invalid} onClick={()=>scenario(true)}>Invalid role</button>
+    </div>
     <div className="lab-form">
-      <label>Sample role<select disabled={busy} value={role} onChange={e=>{setRole(e.target.value);setData(null);go(0)}}>
+      {invalid ? <code>role = UNKNOWN</code> : <label>Sample role<select disabled={busy} value={role} onChange={e=>{setRole(e.target.value);setData(null);go(0)}}>
         {Object.entries(roles).map(([key,label])=><option key={key} value={key}>{label}</option>)}
-      </select></label>
+      </select></label>}
       <button className="button primary" onClick={send} disabled={busy}><Send size={16}/>{busy?"Sending…":"Send request"}</button>
-      <span role="status">{error?"Request failed. Try again.":data?data.source==="Simulation"?"Simulation · Java service offline":"Live · Spring Boot + "+data.row.database:"Ready"}</span>
+      <span role="status">{error?"Request failed. Try again.":rejected?"Rejected as expected · 400":invalid?"Validation test · Portfolio API":
+          data ? data.source==="Simulation"?"Simulation · Sample record":"Live · Spring Boot + "+data.row.database :
+          configured===null?"Sample request · Checking service configuration":configured?"Spring Boot configured · Simulation if unavailable":"Simulation · No live database"}</span>
     </div>
     <section className="lab">
       <div className="stages" role="group" aria-label="Request stages">
-        {steps.map(([title],i)=><button key={title} onClick={()=>go(i)} aria-pressed={i===step} data-complete={i<step}>
+        {route.map(([title],i)=><button key={title} onClick={()=>go(i)} aria-pressed={i===step} data-complete={i<step}>
           <span>0{i+1}</span>{title}</button>)}
       </div>
       <div className="inspector">
-        <div className="step-copy" key={step}><p className="kicker">Walkthrough · 0{step+1} / 08</p>
-          <h2>{steps[step][0]}</h2><p>{steps[step][1]}</p>
+        <div className="step-copy" key={step} aria-live="polite"><p className="kicker">Illustrated walkthrough · 0{step+1} / 0{route.length}</p>
+          <h2>{route[step][0]}</h2><p>{route[step][1]}</p>
         </div>
         <div className="lab-controls">
           <button onClick={()=>go(0)} aria-label="Restart"><RotateCcw size={16}/></button>
-          <button onClick={()=>{if(step===7)select(0);play(!playing)}}>{playing?<Pause size={15}/>:<Play size={15}/>}{playing?"Pause":"Play"}</button>
-          <button onClick={()=>go((step+1)%steps.length)}>Next step <ArrowRight size={15}/></button>
+          <button onClick={()=>{if(step===route.length-1)select(0);play(!playing)}}>{playing?<Pause size={15}/>:<Play size={15}/>}{playing?"Pause":"Play"}</button>
+          <button onClick={()=>go((step+1)%route.length)}>Next step <ArrowRight size={15}/></button>
         </div>
         <div className="terminal">
           <span>POST /api/lab</span>
-          <pre>{JSON.stringify({role})}</pre>
-          <span>{data ? (data.source==="Simulation"?"Simulated result":"200 OK"):"Response"}</span>
-          <pre>{data?JSON.stringify(data.row,null,2):"Send a request to see the result."}</pre>
+          <pre>{JSON.stringify(payload)}</pre>
+          <span>{rejected?"400 Bad Request":data ? (data.source==="Simulation"?"Simulated result":"200 OK"):"Response"}</span>
+          <pre>{rejected ? "Choose a sample role.":data?JSON.stringify(data.row,null,2):"Send a request to see the result."}</pre>
         </div>
       </div>
     </section>
+    <div className="source-links">
+      <strong>Inspect this lab</strong>
+      <a href={source+"main/java/in/algule/lab/ApplicationService.java"} target="_blank" rel="noreferrer" className="text-link">Java transaction ↗</a>
+      <a href={source+"test/java/in/algule/lab/LabTest.java"} target="_blank" rel="noreferrer" className="text-link">Integration tests ↗</a>
+      <a href="https://github.com/Dnyaneshwar7821/My-Portfolio/blob/main/portfolio/src/pages/api/lab.ts" target="_blank" rel="noreferrer" className="text-link">API validation ↗</a>
+    </div>
     <section className="data-model reveal">
-      <div><p className="kicker">Data model</p><h2>One application, many interviews.</h2><p>In HireOrbit, a job seeker can track multiple interview rounds for one application. This lab isolates the first step of that workflow.</p>
+      <div><p className="kicker">Data model</p><h2>One application, many interviews.</h2><p>HireOrbit stores applications and their interview rounds in MySQL. This separate lab demonstrates the initial write, read and rollback. Its animation explains the sequence and does not measure execution time.</p>
         <Link href="/projects/hireorbit?view=developer" className="text-link">Inside HireOrbit <ArrowRight size={16}/></Link></div>
       <div className="entities"><div>Application<small>id · primary key</small><small>role · stage</small></div><span>1 → N</span><div>Interview<small>application_id</small><small>round · date</small></div></div>
     </section>

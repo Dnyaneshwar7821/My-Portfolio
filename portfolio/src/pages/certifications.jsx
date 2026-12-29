@@ -39,8 +39,12 @@ export default function Certifications() {
       <div className="credential-summary">
         <p className="kicker">{issuer} · 2026</p>
         <h2>{title}</h2><p>{person.name}</p>
-        <p>{["Java full stack development","Software engineering","Java fundamentals"][active]} · {topic}</p>
-        <Link href={"/skills?area="+area} className="text-link">See practical application ↗</Link>
+        <p>{[
+          "In HireOrbit, I connected a React dashboard to Spring Boot services and a MySQL database.",
+          "In SprintBoard, I used shared state and role-based filters to present different views of one task list.",
+          "In Attendify, Java entities map a class register to a set of students and to its subject and faculty member.",
+        ][active]}</p>
+        <Link href={"/projects/"+["hireorbit","sprintboard","attendify"][active]+"?view=developer#example"} className="text-link">See practical application ↗</Link>
       </div>
     </Dialog>}
     <NextPage to="/contact">Contact</NextPage>

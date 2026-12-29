@@ -12,12 +12,22 @@ type Props = {
   onFailure: ()=>void
 }
 const surfaces = [
-  ["#063def",.19,.38,1],["#c7e7fe",.075,.06,.55],["#e8dfd5",.29,.94,1],
-  ["#222331",.10,.48,1],["#134afa",.22,.42,.92],["#d9d9e3",.32,.96,1],
+  ["#0026cb",.19,.45,.965],["#91caff",.075,.18,.45],["#d5d3d2",.29,.91,1],
+  ["#111324",.10,.58,1],["#002dda",.22,.52,.94],["#d5d7e2",.32,.89,1],
 ] as const
 const offsets = [1.88,1.26,.64,-.14,-.82,-1.46]
-const closed = [.51,.36,.155,-.06,-.24,-.54]
+const closed = [.65,.48,.27,-.17,-.37,-.68]
 const corners = [-1,1]
+function Rim({height,blue}:{height:number,blue:boolean}) {
+  return <>{[0,1,2,3].map(side=><group key={side} rotation={[0,side*Math.PI/2,0]}>
+    <mesh position={[0,-height*.24,1.448]}>
+      <boxGeometry args={[2.62,.012,.008]}/><meshBasicMaterial color={blue?"#347aff":"#72798d"}/>
+    </mesh>
+    <mesh position={[0,height*.38,1.422]}>
+      <boxGeometry args={[2.64,.008,.014]}/><meshBasicMaterial color={blue?"#9fcfff":"#f7f7ff"}/>
+    </mesh>
+  </group>)}</>
+}
 function Details({i}:{i:number}){
   if(i===0)return <group position={[0,.103,0]} rotation={[0,.785,0]}>
     {[-1,1].flatMap(side=>[-1,1].map(arm=><mesh key={side+":"+arm} position={[side*.52,0,arm*.11]} rotation={[0,side*arm*.57,0]}>
@@ -32,6 +42,11 @@ function Details({i}:{i:number}){
       {Array.from({length:13},(_,k)=><mesh key={k} position={[(k-6)*.075,.061,.77]}><boxGeometry args={[.034,.055,.65]}/><meshStandardMaterial color="#f7c569" metalness={.82}/></mesh>)}
       {Array.from({length:5},(_,k)=><mesh key={k} position={[(k-2)*.39,.11,1.21]}><boxGeometry args={[.26,.14,.19]}/><meshStandardMaterial color="#636071" metalness={.78}/></mesh>)}
     </group>)}
+  </>
+  if(i===4 || i===1) return <>
+    {corners.flatMap(x=>corners.map(z=><mesh key={x+":"+z} position={[1.22*x,0,1.22*z]}>
+      <cylinderGeometry args={[.058,.058,.28,16]}/><meshStandardMaterial color="#afbad1" metalness={.93} roughness={.18}/>
+    </mesh>))}
   </>
   if(i!==2 && i!==5) return null
   return <>
@@ -54,6 +69,8 @@ function Plate({i,config}:{i:number,config:Props}){
   useFrame((state,delta)=>{
     const element=ref.current
     if(!element)return
+    const displacement=active && config.expanded ? .115 : 0
+    element.position.x=element.position.z=config.still ? displacement : MathUtils.damp(element.position.x,displacement,8,delta)
     element.position.y=config.still ? y : MathUtils.damp(element.position.y,y,7,delta)
     const scale=active && config.expanded?1.075:1
     element.scale.setScalar(config.still?scale:MathUtils.damp(element.scale.x,scale,8,delta))
@@ -61,10 +78,11 @@ function Plate({i,config}:{i:number,config:Props}){
   })
   return <group ref={ref} position={[0,config.still?y:closed[i],0]} onClick={event=>{event.stopPropagation(); if(event.delta<5)config.pick(i)}}>
     <RoundedBox args={[2.9,height,2.9]} radius={height*.43} smoothness={4}>
-      <meshPhysicalMaterial color={color} transparent={opacity!==1} opacity={opacity} roughness={.21}
-        clearcoat={1} clearcoatRoughness={.13} metalness={metalness} envMapIntensity={1.45}
-        emissive={active?"#1235ba":"#000000"} emissiveIntensity={.23}/>
+      <meshPhysicalMaterial color={color} transparent={opacity!==1} opacity={opacity} roughness={i===0 || i===4 ? .09 : .26}
+        clearcoat={1} clearcoatRoughness={.13} metalness={metalness} envMapIntensity={1.19}
+        emissive={active?"#002bc9":"#000000"} emissiveIntensity={.12}/>
     </RoundedBox>
+    {i!==3 && <Rim height={height} blue={i===0 || i===4}/>}
     <Details i={i}/>
   </group>
 }
@@ -73,15 +91,17 @@ function Assembly(props:Props){
   useEffect(()=>onReady(),[onReady])
   return <>
     <Environment resolution={128}>
-      <Lightformer position={[0,5,0]} rotation={[Math.PI/2,0,0]} intensity={2} scale={[9,9,1]}/>
-      <Lightformer position={[-5,0,0]} rotation={[0,Math.PI/2,0]} intensity={3.5} scale={[3,8,1]}/>
-      <Lightformer position={[5,0,0]} rotation={[0,-Math.PI/2,0]} intensity={3} scale={[6,7,1]}/>
-      <Lightformer position={[0,0,-5]} intensity={4} scale={[5,8,1]}/>
+      <Lightformer position={[0,5,-1]} rotation={[Math.PI/2,0,0]} intensity={2.6} scale={[9,4,1]}/>
+      <Lightformer position={[-1,4,3]} rotation={[Math.PI/2,0,0]} intensity={6} scale={[8,.3,1]}/>
+      <Lightformer position={[3,1,-4]} intensity={6} scale={[.48,8,1]}/>
+      <Lightformer position={[-5,0,0]} rotation={[0,Math.PI/2,0]} intensity={4.5} scale={[1.8,8,1]}/>
+      <Lightformer position={[5,0,0]} rotation={[0,-Math.PI/2,0]} intensity={3} scale={[2,7,1]}/>
+      <Lightformer position={[0,0,-5]} intensity={3.6} scale={[3,8,1]}/>
       <Lightformer position={[0,1,5]} rotation={[0,Math.PI,0]} intensity={2} scale={[6,3,1]}/>
     </Environment>
-    <ambientLight intensity={.72}/>
+    <ambientLight intensity={.38}/>
     <directionalLight position={[2,6,4]} intensity={1.9}/>
-    <group position={[0,-.04,0]}>{surfaces.map((_,i)=><Plate key={i} i={i} config={props}/>)}</group>
+    <group position={[0,-.15,0]}>{surfaces.map((_,i)=><Plate key={i} i={i} config={props}/>)}</group>
     <OrbitControls enableDamping={!props.still} enableZoom={false} enablePan={false} minPolarAngle={.43} maxPolarAngle={1.68}/>
   </>
 }
@@ -95,7 +115,7 @@ class Fallback extends Component<{children:ReactNode,fail:()=>void}>{
 
 export default function Model(props:Props){
   return <Fallback fail={props.onFailure}>
-    <Canvas dpr={[1,1.65]} frameloop="demand" camera={{position:[6.8,4.4,6.8],fov:31}}
+    <Canvas dpr={[1,1.65]} frameloop="demand" camera={{position:[8.9,5.65,8.9],fov:23}}
       onCreated={({gl})=>gl.domElement.addEventListener("webglcontextlost",props.onFailure,{once:true})}>
       <Assembly {...props}/>
     </Canvas>

@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState, useRef } from "react"
 import Link from "next/link"
 import { useRouter } from "next/router"
 import { ArrowLeft, ArrowRight, ArrowUpRight, Monitor, Tablet, Smartphone, Mic, ShieldCheck, AudioLines, Volume2, Database, Layers, FileText, ListChecks, CodeXml, PanelsTopLeft } from "lucide-react"
@@ -9,9 +9,7 @@ import { ProjectVisual } from "../../components/ProjectVisual"
 import { NextPage } from "../../components/Common"
 import ProjectDemos from "../../components/ProjectDemos"
 
-function Architecture({ project }) {
-  const [step, setStep] = useState(0)
-  const [outage, setOutage] = useState(false)
+function Architecture({ project, step, setStep, outage, setOutage }) {
   const tutor = project.id === "speakmate"
   const icons = tutor ? [Mic, ShieldCheck, AudioLines, Volume2] : {
     hireorbit: [Monitor, ShieldCheck, Layers, Database],
@@ -43,19 +41,24 @@ function Architecture({ project }) {
       })}
     </div>
     <div className="step">
-      <p key={step} aria-live="polite">{outage ? fallback[step] : flow[step][1]}</p>
+      <p key={step+"-"+outage} aria-live="polite">{outage ? fallback[step] : flow[step][1]}</p>
       <button className="text-link" onClick={() => setStep((step + 1) % flow.length)}>
         {step === flow.length - 1 ? "Start again" : "Next step"} <ArrowRight size={17} />
       </button>
     </div>
+    {project.source && <div className="source-links">
+      <strong>In the code</strong>
+      {project.source.map(([label,file])=><a key={file} className="text-link" target="_blank" rel="noreferrer"
+        href={project.github+"/blob/main/"+file}>{label} <ArrowUpRight size={16}/></a>)}
+    </div>}
   </section>
 }
 
 function Gallery({ project }) {
   const [device, setDevice] = useState("desktop")
-  return <section className="gallery reveal">
+  return <section className="gallery" aria-label="App preview" style={{"--case":"case-"+project.id}}>
     <div className="work-header">
-      <h2>App preview</h2>
+      <span className="meta">Preview</span>
       <div className="switches" role="group" aria-label="Preview size">
         {[[Monitor,"Desktop"],[Tablet,"Tablet"],[Smartphone,"Mobile"]].map(([Icon,title])=>
           <button key={title} aria-pressed={device===title.toLowerCase()} onClick={()=>setDevice(title.toLowerCase())}><Icon size={16} /> {title}</button>)}
@@ -76,7 +79,20 @@ export default function ProjectDetails({id}) {
   const router = useRouter()
   const mode = useStudio(s=>s.mode)
   const developer = (router.query.view || (mode==="Engineer"?"developer":"overview")) === "developer"
-  const setView = view => router.replace("/projects/" + id + "?view=" + view, undefined, {shallow:true,scroll:false})
+  const example=useRef(null)
+  const [outage,setOutage]=useState(false)
+  const [choice,select]=useState(null)
+  const initial=Number(router.query.step)-1
+  const step=choice ?? (project.flow[initial] ? initial : 0)
+  function setView(view, jump=false) {
+    const query = {id,view}
+    if(view==="developer") query.step=step+1
+    router.replace({pathname:router.pathname,query,hash:jump?"example":""},undefined,{shallow:true,scroll:false}).then(()=>{
+      if(!jump)return
+      example.current?.focus({preventScroll:true})
+      example.current?.scrollIntoView({block:"start"})
+    })
+  }
   const next = projects[(projects.indexOf(project) + 1) % projects.length]
   return <article className="wrap study" data-project={project.id}>
     <div className="study-tools">
@@ -91,6 +107,7 @@ export default function ProjectDetails({id}) {
         <p className="meta">{project.role} · {project.period}</p>
         <h1>{project.title}<span className="accent">.</span></h1>
         <p>{project.summary}</p>
+        <p className="ownership">{project.contribution}</p>
         <ul className="tags">{project.tech.map(name => <li key={name}>{name}</li>)}</ul>
         {project.live && <div className="actions">
           <a className="button primary" href={project.live} target="_blank" rel="noreferrer">Live demo <ArrowUpRight size={17} /></a>
@@ -98,18 +115,29 @@ export default function ProjectDetails({id}) {
           <a className="text-link" href="#example">{developer ? "View flow" : "Try example"} <ArrowRight size={16}/></a>
         </div>}
       </div>
-      <img src={"/projects/" + project.id + "-art.webp"} alt="" width="766" height="493" />
+      <Gallery project={project}/>
     </div>
-    <div id="example" key={String(developer)} className="study-content">
-      {developer ? <Architecture project={project} /> : <ProjectDemos project={project} />}
-      {!developer && project.live && <Gallery project={project} />}
-      <section className="study-copy">
+    <div id="example" ref={example} tabIndex={-1} className="study-content">
+      <div className="walkthrough">
+        <div hidden={developer}>
+          <ProjectDemos project={project} outage={outage} setOutage={setOutage} select={select}/>
+        </div>
+        {developer && <Architecture project={project} step={step} setStep={select} outage={outage} setOutage={setOutage}/>}
+        <div className="walkthrough-toggle">
+          <span>{developer ? "Return to your sample" : "Curious how it works?"}</span>
+          <button className="text-link" onClick={()=>setView(developer?"overview":"developer",true)}>
+            {developer ? <PanelsTopLeft size={18}/> : <CodeXml size={18}/>}
+            {developer ? "Back to the demo" : "See inside"} <ArrowRight size={16}/>
+          </button>
+        </div>
+      </div>
+      <section className="study-copy" id="decisions">
         <h2>{developer ? "Engineering decisions" : "The challenge"}<span className="accent">.</span></h2>
         <p className="lead">{project.challenge}</p>
-        {project.decisions.slice(0, developer ? undefined : 2).map(([label, copy]) =>
-          <div key={label}><h3>{label}</h3><p>{copy}</p></div>)}
-        <Link className="text-link" href={"/projects/" + id + (developer ? "?view=overview" : "?view=developer")}
-          onClick={() => window.scrollTo({ top: 0 })}>
+        {project.decisions.map(([label, copy]) =>
+          <div key={label} id={label==="Working across the team"?"deployment":undefined}><h3>{label}</h3><p>{copy}</p></div>)}
+        <Link className="text-link" href={"/projects/" + id + (developer ? "?view=overview#example" : "?view=developer#example")}
+          onNavigate={event=>{event.preventDefault();setView(developer?"overview":"developer",true)}}>
           {developer ? "Try the example" : "Explore the architecture"} <ArrowRight size={18} />
         </Link>
       </section>

@@ -1,3 +1,4 @@
+import Image from "next/image"
 import Link from "next/link"
 import { useState } from "react"
 import { ArrowUpRight, Download, Printer } from "lucide-react"
@@ -25,7 +26,7 @@ export default function Resume(){
         <div><h1>{person.name}</h1><p>{person.role} · {person.location}</p>
           <div className="cv-links"><a href={"mailto:"+person.email}>{person.email}</a><a href={github}>GitHub ↗</a><a href={person.linkedin}>LinkedIn ↗</a></div>
         </div>
-        <img src="/portrait.webp" width="98" height="120" alt=""/>
+        <Image src="/portrait.webp" width="98" height="120" alt=""/>
       </div>
       <section><h2>Experience</h2><div>
         <h3>Software Developer Intern · RSL Solution</h3><p className="meta">Jun – Dec 2026 · Pune</p>
@@ -36,8 +37,8 @@ export default function Resume(){
       <section><h2>Toolkit</h2><p>Java 8 & 17, Spring Boot, Spring Security, React, React Native, TypeScript, Python, MySQL, PostgreSQL, Docker, Git, Postman</p></section>
       <section><h2>Projects</h2><div key={String(technical)}>
         {projects.map(p=><div className="cv-project" key={p.id}><Link className="text-link" href={"/projects/"+p.id+(technical?"?view=developer":"?view=overview")}>{p.title} <ArrowUpRight size={16}/></Link>
-          <p>{technical ? p.tech.join(" · ") : p.summary}</p>
-          {technical && <p>{p.decisions.at(-1)[1]}</p>}
+          <p>{technical ? p.tech.join(" · ") : p.contribution}</p>
+          {technical && <p>{p.contribution} {p.source && <a className="accent" href={p.github+"/blob/main/"+p.source[0][1]} target="_blank" rel="noreferrer">Source ↗</a>}</p>}
         </div>)}
       </div></section>
       <section><h2>Education</h2><div>{education.map(([degree,school,year,result])=><p key={degree}><b>{degree}</b> · {school} · {year} · {result}</p>)}</div></section>

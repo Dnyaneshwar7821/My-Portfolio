@@ -1,5 +1,4 @@
-import {useStudio} from "../store"
-import { useState } from "react"
+import {useRouter} from "next/router"
 import { ArrowUpRight, AudioLines, Bot, TestTubeDiagonal, ChevronDown, MessagesSquare, Database, MonitorSmartphone, ShieldCheck, Languages, Braces, ClipboardCheck, Mic } from "lucide-react"
 import Link from "next/link"
 import { PageHeading, NextPage } from "../components/Common"
@@ -17,9 +16,15 @@ const traces = [
 ]
 
 export default function Experience() {
-  const mode=useStudio(s=>s.mode)
-  const [active, setActive] = useState(0)
-  const expanded = mode==="Engineer"
+  const router=useRouter()
+  const topics=["speakmate","chatbots","testing"]
+  const active=Math.max(0,topics.indexOf(router.query.work))
+  const setActive=i=>router.replace("/experience?work="+topics[i],undefined,{shallow:true,scroll:false})
+  const [link,caption]=[
+    ["/projects/speakmate?view=overview#example","Try a SpeakMate lesson"],
+    ["/skills?area=ai","Explore AI and speech tools"],
+    ["/lab?scenario=invalid","Try a request validation test"],
+  ][active]
   return <div className="wrap subpage">
     <PageHeading label="Career">Experience</PageHeading>
     <section className="job">
@@ -48,13 +53,21 @@ export default function Experience() {
         <ul className="tags">{[
           ["React Native","Spring Boot","Groq","PostgreSQL"],["Next.js","TypeScript","Python"],["Postman","pytest","WhatsApp"]
         ][active].map(tool=><li key={tool}>{tool}</li>)}</ul>
-        {expanded && <p>{[
+        <p>{[
           "I scoped API access to the school identified by the authenticated token, and handled unavailable models with fallback responses.",
           "I followed conversation state from the Next.js interface to the Python service while diagnosing responses.",
           "I reproduced issues across channels, documented the failing interactions and checked the team’s fixes."
-        ][active]}</p>}
+        ][active]}</p>
       </div>
-      <Link className="text-link" href="/projects/speakmate">Explore SpeakMate AI <ArrowUpRight size={17} /></Link>
+      <aside className="work-example" key={topics[active]}>
+        <h3>{["When the tutor goes offline","Keeping the conversation in context","Reproducing a defect"][active]}</h3>
+        <p>{[
+          "I integrated Groq for conversation practice. If the first model fails, a second model can respond. A rule-based reply gives the learner a way to finish the exercise when both fail.",
+          "A useful check is to ask about a service, then follow up with “How long does that take?” The answer should still refer to the service in the first message.",
+          "An example regression check is to repeat the same multilingual exchange in the browser and on WhatsApp. Compare the expected reply with each result, isolate the failing turn and repeat it after the fix.",
+        ][active]}</p>
+      </aside>
+      <Link className="text-link" href={link}>{caption} <ArrowUpRight size={17} /></Link>
     </section>
     <NextPage to="/skills">Technical skills</NextPage>
   </div>

@@ -1,6 +1,6 @@
 # Dnyaneshwar Algule · Inside the Engineer
 
-A Next.js portfolio with TypeScript, React, React Three Fiber, React Flow, GSAP and Motion. The Next.js project root is `portfolio`. The optional Java service lives in `portfolio/backend`.
+A Next.js portfolio with TypeScript, React, React Three Fiber, React Flow, CSS animations and native View Transitions. The Next.js project root is `portfolio`. The optional Java service lives in `portfolio/backend`.
 
 ## Run the website
 
@@ -16,10 +16,10 @@ Open http://localhost:3000. Use `npm run lint` to check the source and types. Ru
 ## Explore
 
 - Professional mode gives a concise overview. Engineer opens technical case studies, the skills map and the technical résumé. Explorer opens the rotating model and skills network. The header remembers your theme and mode.
-- Choose Explore in 3D to rotate the assembly, separate its six layers or follow a layer to related skills. The static view works without WebGL.
+- Choose Explore in 3D to rotate the assembly, separate its six layers or jump from a layer to its project walkthrough or technical skills. The static view works without WebGL.
 - Ctrl or Cmd + K opens quick navigation. Take a tour offers a pausable introduction. Use the footer to reduce motion.
-- Each project has a live link, public landing page captures for desktop, tablet and mobile, a local example and a Developer view. Try `/projects/speakmate?view=developer` to simulate a model outage.
-- Ask DA retrieves approved answers from `src/data/answers.ts`. Session history stays in the current tab. The default uses keyword matching. For optional model-assisted retrieval, configure `ASSISTANT_CHAT_URL`, `ASSISTANT_KEY` and `ASSISTANT_MODEL` on the server. The endpoint must accept chat completions and return a message containing a record index. When enabled it receives the question and the approved answer set. Only approved text and links can be displayed.
+- Each project has a live link, public landing page captures for desktop, tablet and mobile, a local example and a Developer view. Choose **See inside** to follow a sample through its architecture. Return to the demo to continue with the same local state. Try `/projects/hireorbit?view=developer&step=3#example` for the ownership check. Attendify labels the archive interaction as a design experiment because the public service currently removes attendance links when deleting students.
+- Ask DA retrieves approved answers from `src/data/answers.ts`. Session history stays in the current tab. The default matches a project and a topic, including follow-up questions. For optional model-assisted retrieval, configure `ASSISTANT_CHAT_URL`, `ASSISTANT_KEY` and `ASSISTANT_MODEL` on the server. The endpoint must accept chat completions and return a message containing a record index. When enabled it receives unmatched questions and the approved answer set. Only approved text and links can be displayed.
 - Edit the profile in `src/data/profile.js` and case studies in `src/data/Projects.js`. Keep `public/resume.pdf`, `public/portrait.webp`, `public/projects` and `public/social.jpg` in sync. The résumé at `/resume` includes print styles. GitHub activity has a curated fallback.
 
 ## Engineering Lab
@@ -33,11 +33,11 @@ java -jar backend/target/lab-1.0.0.jar
 
 The service binds to 127.0.0.1 on port 8086. The API description is at `/openapi.json`. With no database settings it uses in-memory H2. To use a dedicated PostgreSQL lab database, set `LAB_DATABASE_URL` to its JDBC URL, plus `LAB_DATABASE_USER` and `LAB_DATABASE_PASSWORD`. The service creates the demo table. Each sample uses an allowlisted role and a rolled-back transaction.
 
-Next development connects to the local service by default. For production, host the backend separately with the supplied Dockerfile and set the Next.js server variable `LAB_URL` to its origin. When unavailable, the lab shows a labelled simulation. Deploy the Next.js app from `portfolio` with the Next.js framework preset.
+Next development connects to the local service by default. For production, host the backend separately with the supplied Dockerfile and set the Next.js server variable `LAB_URL` to its origin. The lab shows when a service is configured and labels simulated results separately. The animation illustrates the request stages. To test input validation, open `/lab?scenario=invalid` and send the example. It should stop at the portfolio API with HTTP 400. Deploy the Next.js app from `portfolio` with the Next.js framework preset.
 
 ## Email
 
-By default the contact form prepares a draft in the visitor’s email app. To enable direct delivery, set `RESEND_API_KEY` and `CONTACT_FROM` on the server and set `NEXT_PUBLIC_CONTACT_DELIVERY=true` before building. The inbox is fixed. Configure host rate limits for public APIs before enabling paid services. Never expose secrets in public variables or commit local environment files.
+By default the contact form prepares a draft in the visitor’s email app. To enable direct delivery, set `RESEND_API_KEY` and `CONTACT_FROM` on the server and set `NEXT_PUBLIC_CONTACT_DELIVERY=true` before building. The inbox is fixed. The app checks configuration before offering direct delivery. A copyable draft remains available if delivery fails. Configure host rate limits for public APIs before enabling paid services. Never expose secrets in public variables or commit local environment files.
 
 ## Portrait
 

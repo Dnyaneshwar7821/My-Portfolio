@@ -47,3 +47,24 @@
   .example .kicker { font-size: .68rem }
   .example-head { margin-bottom: 20px }
 }
+
+.tutor .switches {justify-content:center}
+.demo-note {margin-top:12px;font-size:.9rem;animation:appear .35s var(--ease)}
+.demo-trigger {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;background:var(--wash);padding:18px;border-radius:16px;margin-bottom:18px}
+.demo-trigger h3 {font-size:1.23rem;margin-bottom:6px}
+.demo-trigger p,.board-tools p,.archive p {font-size:.9rem}
+.demo-trigger button {min-height:44px}
+.archive {margin-top:22px;padding-top:18px;border-top:1px solid var(--border)}
+.archive .text-link {margin:10px 0}
+.board-roles {margin-bottom:22px}
+.board label small {color:var(--muted)}
+@media(max-width:520px){
+  .study-tools .switches button {font-size:.76rem;padding:8px 5px;gap:4px}
+  .study-tools a.text-link {font-size:.82rem}
+  .study-head h1 {margin-block:6px 12px}
+  .study-head p:not(.meta){line-height:1.55}
+  .study-head .tags {margin-block:14px}
+  .study-head .actions .button {min-height:42px;padding-inline:12px}
+  .board-roles {gap:4px}
+  .board-roles button {font-size:.73rem;padding-inline:6px}
+}
