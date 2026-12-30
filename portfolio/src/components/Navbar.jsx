@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { MdEmail, MdDarkMode, MdLightMode } from "react-icons/md";
 import { useState, useEffect } from "react";
@@ -32,11 +32,11 @@ const Navbar = () => {
         </h1>
 
         <div className="hidden md:flex gap-8 text-sm font-medium">
-          <Link to="/">Home</Link>
-          <a href="#about">About</a>
-          <a href="#skills">Skills</a>
-          <a href="#projects">Projects</a>
-          <a href="#contact">Contact</a>
+          <Link href="/">Home</Link>
+          <Link href="/about">About</Link>
+          <Link href="/skills">Skills</Link>
+          <Link href="/projects">Projects</Link>
+          <Link href="/contact">Contact</Link>
         </div>
 
         <div className="flex gap-4 items-center">
