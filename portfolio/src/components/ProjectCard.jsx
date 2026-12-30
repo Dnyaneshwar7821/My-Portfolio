@@ -1,75 +1,34 @@
-import { motion } from "framer-motion";
-import { FaGithub } from "react-icons/fa";
-import { MdOpenInNew } from "react-icons/md";
+import { useStudio } from "../store"
+import { useRouter } from "next/router"
+import { getImageProps } from "next/image"
+import Link from "next/link"
+import { ArrowUpRight } from "lucide-react"
 
-const ProjectCard = ({ project }) => {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 60 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8 }}
-      className="bg-white/5 dark:bg-black/5 backdrop-blur-xl border border-white/10 dark:border-black/10 rounded-3xl overflow-hidden shadow-2xl hover:scale-[1.02] transition-all duration-500"
-    >
-      <div className="h-56 bg-gradient-to-br from-blue-600 to-slate-900 flex items-center justify-center px-4">
-        <h2 className="text-4xl md:text-5xl font-black text-white text-center">
-          {project.title}
-        </h2>
-      </div>
-
-      <div className="p-8">
-        <p className="text-gray-300 dark:text-gray-600 text-lg leading-8 mb-8">
-          {project.description}
-        </p>
-
-        <div className="flex flex-wrap gap-3 mb-8">
-          {project.tech.map((tech) => (
-            <span
-              key={tech}
-              className="bg-blue-500/10 border border-blue-500/20 text-blue-300 dark:text-blue-700 px-4 py-2 rounded-2xl text-sm font-medium"
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
-
-        <div className="space-y-3 mb-8">
-          {project.features.map((feature) => (
-            <div
-              key={feature}
-              className="flex items-center gap-3 text-gray-300 dark:text-gray-600"
-            >
-              <span className="text-green-400">✔</span>
-              {feature}
-            </div>
-          ))}
-        </div>
-
-        <div className="flex flex-wrap gap-5">
-          <a
-            href={project.live}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={`View live demo of ${project.title}`}
-            className="flex items-center gap-2 bg-blue-500 hover:bg-blue-600 transition-all duration-300 px-6 py-3 rounded-2xl font-semibold"
-          >
-            <MdOpenInNew size={18} />
-            Live Demo
-          </a>
-
-          <a
-            href={project.github}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={`View GitHub repository for ${project.title}`}
-            className="flex items-center gap-2 border border-white/20 dark:border-black/20 hover:bg-white dark:hover:bg-black hover:text-black dark:hover:text-white transition-all duration-300 px-6 py-3 rounded-2xl font-semibold"
-          >
-            <FaGithub size={18} />
-            GitHub
-          </a>
-        </div>
-      </div>
-    </motion.div>
-  );
-};
-
-export default ProjectCard;
+export default function ProjectCard({ project, index, compact }) {
+  const engineer = useStudio(s=>s.mode==="Engineer")
+  const router = useRouter()
+  const path = "/projects/" + project.id
+  // The covers never change after load. Use native lazy decoding with Next’s responsive URLs.
+  const { props: cover } = getImageProps({
+    src: "/projects/" + project.id + "-art.webp",
+    width: 766, height: 493, alt: "",
+    sizes: compact ? "90px" : "(max-width: 950px) 44vw, (max-width: 1440px) 21vw, 310px",
+    loading: "lazy", fetchPriority: "low",
+  })
+  function open(event) {
+    if (!document.startViewTransition || useStudio.getState().still) return
+    event.preventDefault()
+    document.startViewTransition(async () => {
+      await router.push(path)
+    })
+  }
+  return <Link prefetch={false} href={path} onNavigate={open} className={"project-card" + (compact ? " compact" : "")}
+    style={{ "--i": index, "--case": "case-"+project.id }}>
+    <div data-project={project.id}>
+      <img {...cover} />
+      <span>{project.action} <ArrowUpRight size={16}/></span>
+    </div>
+    <h3>{project.title} <ArrowUpRight size={20} /></h3>
+    <p>{engineer ? project.tech.slice(0,3).join(" · ") : compact ? project.contribution : project.category}</p>
+  </Link>
+}

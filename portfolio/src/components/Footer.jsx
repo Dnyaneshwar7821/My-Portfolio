@@ -1,45 +1,30 @@
-import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { MdEmail } from "react-icons/md";
+import { ArrowUp, Pause, Play } from "lucide-react"
+import Link from "next/link"
+import { useRouter } from "next/router"
+import { Monogram } from "./Common"
+import { useStudio } from "../store"
+import { person } from "../data/profile"
 
-const Footer = () => {
-  const year = new Date().getFullYear();
-  return (
-    <footer className="bg-slate-950 dark:bg-white text-gray-400 dark:text-gray-600 border-t border-white/10 dark:border-black/10">
-      <div className="max-w-7xl mx-auto px-6 py-8">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-sm">© {year} Dnyaneshwar Algule. All rights reserved.</p>
-
-          <div className="flex gap-6">
-            <a
-              href="https://github.com/Dnyaneshwar7821"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="GitHub"
-              className="text-gray-400 dark:text-gray-600 hover:text-blue-400 transition-colors"
-            >
-              <FaGithub size={20} />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/dnyaneshwar-algule-757758231"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="LinkedIn"
-              className="text-gray-400 dark:text-gray-600 hover:text-blue-400 transition-colors"
-            >
-              <FaLinkedin size={20} />
-            </a>
-            <a
-              href="mailto:dnyaneshwaralgule2003@gmail.com"
-              aria-label="Email"
-              className="text-gray-400 dark:text-gray-600 hover:text-blue-400 transition-colors"
-            >
-              <MdEmail size={20} />
-            </a>
-          </div>
-        </div>
-      </div>
-    </footer>
-  );
-};
-
-export default Footer;
+export default function Footer() {
+  const still = useStudio(s => s.still)
+  const toggleMotion = useStudio(s => s.toggleMotion)
+  const {pathname}=useRouter()
+  return <footer>
+    {!["/","/resume","/contact","/certifications"].includes(pathname) && <div className="wrap footer-cta">
+      <span>Have a project in mind?</span><Link href="/contact">Let’s talk ↗</Link>
+    </div>}
+    <div className="wrap foot">
+      <Monogram />
+      <small>© {new Date().getFullYear()} {person.name}</small>
+      <button className="motion-control" onClick={toggleMotion} aria-pressed={still}
+        aria-label={still ? "Reduce motion · Motion off" : "Reduce motion · Motion on"} title={still ? "Enable animations" : "Reduce motion"}>
+        {still ? <Play size={15} /> : <Pause size={15} />}<span>{still ? "Motion off" : "Motion on"}</span>
+      </button>
+      <button className="shortcut" onClick={() => window.dispatchEvent(new CustomEvent("open-commands"))}>Quick navigation <kbd>Ctrl K</kbd></button>
+      <button className="icon-button" onClick={() => {
+        window.scrollTo({ top: 0 })
+        document.getElementById("main").focus({ preventScroll: true })
+      }} aria-label="Back to top"><ArrowUp /></button>
+    </div>
+  </footer>
+}

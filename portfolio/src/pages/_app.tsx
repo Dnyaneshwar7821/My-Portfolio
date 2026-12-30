@@ -4,7 +4,6 @@ import localFont from "next/font/local"
 import { useEffect, useRef } from "react"
 import Navbar from "../components/Navbar"
 import Footer from "../components/Footer"
-import { Analytics } from "@vercel/analytics/react"
 import { restorePreferences } from "../store"
 import { pages, person, github } from "../data/profile"
 import projects from "../data/Projects"
@@ -80,6 +79,5 @@ export default function Studio({Component, pageProps, router}: AppProps) {
       </div>
     </main>
     <Footer />
-    <Analytics />
   </>
 }
