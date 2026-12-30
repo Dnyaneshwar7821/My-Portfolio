@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dnyaneshwar-algule.vercel.app/sitemap.xml

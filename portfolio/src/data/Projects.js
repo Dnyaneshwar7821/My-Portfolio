@@ -1,50 +1,122 @@
+import { github } from "./profile.js"
+
 const projects = [
   {
+    id: "speakmate",
+    action: "Try a café conversation",
+    contribution: "I built the web and mobile lessons, speech evaluation and Spring Boot APIs as part of the RSL team.",
+    live: "https://speakmate-ai-web-frontend.vercel.app/",
+    title: "SpeakMate AI",
+    category: "AI · Web & mobile",
+    filters: ["Full stack", "AI", "Mobile"],
+    period: "Jul – Oct 2026",
+    role: "Team project at RSL Solution",
+    summary: "A voice tutor for English learners. Students can rehearse a conversation, practise pronunciation and track their progress from a browser or phone.",
+    tech: ["Java 17", "Spring Boot", "React", "React Native", "PostgreSQL", "Groq"],
+    challenge: "A learner should be able to keep practising when an AI model is unavailable. Schools also need separate spaces for students, teachers and administrators.",
+    decisions: [
+      ["One conversation, two clients", "I built the learner experience for web and mobile, including interactive lessons, vocabulary practice and speech evaluation. Speech recognition, text-to-speech and a lip-synced avatar turn each exchange into speaking practice."],
+      ["Keeping lessons moving", "I integrated Groq for conversational tutoring. If the primary model fails, the tutor can switch models, with a rules-based response as the last fallback."],
+      ["Keeping schools separate", "I built Spring Boot APIs that resolve the school from the authenticated token and check permissions for students, teachers, school admins and super admins."],
+      ["Working across the team", "I contributed to the admin portals, PDF reporting, Razorpay payments and deployments using Docker, Render, Vercel, Neon and Expo."],
+    ],
+    flow: [
+      ["Learner", "A learner speaks into the React web app or the React Native app. Speech recognition converts the utterance into text."],
+      ["API", "Spring Security checks the JWT. The backend resolves the learner’s school and role before handling the request."],
+      ["AI tutor", "The AI model on Groq generates a conversational reply to the learner’s question."],
+      ["Playback", "Text-to-speech plays the reply while the avatar animates, giving the learner another turn in the conversation."],
+    ],
+  },
+  {
+    id: "hireorbit",
+    action: "Record an interview",
+    contribution: "I connected the React pipeline to a Spring Boot service that checks ownership and recalculates each application’s status.",
+    source: [
+      ["Interview service","hireorbit/src/main/java/com/hireorbit/service/InterviewRoundService.java"],
+      ["Ownership tests","hireorbit/src/test/java/com/hireorbit/SecurityOwnershipTests.java"],
+    ],
     title: "HireOrbit",
-    description: "Full-stack job application tracker with JWT authentication.",
-    tech: ["Java", "React", "Spring Boot", "MySQL", "JWT"],
-    features: [
-      "JWT Authentication & Authorization",
-      "REST API Integration",
-      "Responsive Full Stack UI",
+    category: "Full stack · AI",
+    filters: ["Full stack", "AI"],
+    period: "Jan – Apr 2026",
+    role: "Personal project",
+    summary: "A job search workspace that tracks interview rounds and compares a résumé with a job description using Gemini.",
+    tech: ["React", "Spring Boot", "MySQL", "Gemini", "JWT"],
+    live: "https://hire-orbit-job-application-tracker.vercel.app/",
+    github: github + "/HireOrbit--Job-Application-Tracker",
+    challenge: "Application status, interview dates and job requirements tend to live in separate places. I wanted a single view that also tells me how closely my résumé fits a role.",
+    decisions: [
+      ["Tracking a changing pipeline", "I built a React dashboard that groups applications by status. Recording an interview round updates the application so the dashboard reflects the next step."],
+      ["Comparing a résumé", "I integrated the Gemini API to compare a résumé with a job description and identify missing skills."],
+      ["Separating user data", "I built 15+ REST endpoints for applications and interviews. Spring Security authenticates each user, and the service layer scopes database operations to that account."],
     ],
-    live: "https://hire-orbit-job-application-tracker.vercel.app",
-    github:
-      "https://github.com/Dnyaneshwar7821/HireOrbit--Job-Application-Tracker",
+    flow: [
+      ["Dashboard", "A job seeker records a new interview from the application tracker."],
+      ["Security", "Spring Security validates the JWT and identifies the signed-in user."],
+      ["Service", "The service checks application ownership and updates the application status for the new interview round."],
+      ["Storage", "Spring Data JPA persists the changes in MySQL. React displays the updated pipeline."],
+    ],
   },
   {
+    id: "attendify",
+    action: "Take roll call",
+    contribution: "I built role-specific dashboards and mapped attendance records to students, subjects and faculty in MySQL.",
+    source: [
+      ["Attendance model","attendify/src/main/java/com/tka/edutrack/api/entity/AttendanceRecord.java"],
+      ["Student service","attendify/src/main/java/com/tka/edutrack/api/service/StudentService.java"],
+    ],
+    flow: [
+      ["Faculty", "A faculty member marks a student’s attendance for a subject in the React dashboard."],
+      ["Access", "The authenticated Spring Boot endpoint separates faculty actions from administrator controls."],
+      ["Record", "The service validates the request and the repository saves the attendance record in MySQL."],
+      ["Report", "The report links the class to its students through the attendance_students join table. Removing a link changes who appears in that report."],
+    ],
     title: "Attendify",
-    description:
-      "Student attendance management system with admin and faculty management.",
-    tech: ["Java", "React", "Spring Boot", "MySQL", "JWT"],
-    features: [
-      "JWT Authentication & Authorization",
-      "REST API Integration",
-      "Responsive Full Stack UI",
+    category: "Full stack · Education",
+    filters: ["Full stack"],
+    period: "Jan – Mar 2026",
+    role: "Personal project",
+    summary: "A shared attendance register with separate dashboards for faculty and administrators, from daily roll call to reports.",
+    tech: ["React", "Spring Boot", "Hibernate", "MySQL"],
+    live: "https://attendify-student-attendance-manage.vercel.app/",
+    github: github + "/Attendify-Student-Attendance-Management-System",
+    challenge: "Faculty need a quick way to mark a class. Administrators need to maintain subjects, users and records without losing the history behind reports.",
+    decisions: [
+      ["Different roles, different tools", "I separated faculty workflows for marking and reporting from administrator controls for users, subjects and school-wide records."],
+      ["One class, many students", "A student appears in many classes. I modelled that relationship with a join table. The current student service removes those links on deletion. Archiving a student instead would preserve the original register."],
+      ["From register to report", "The React interface uses authenticated Spring Boot endpoints. A controller, service and repository layer keep validation and database access separate."],
     ],
-    live: "https://attendify-student-attendance-manage.vercel.app",
-    github:
-      "https://github.com/Dnyaneshwar7821/Attendify-Student-Attendance-Management-System",
   },
   {
+    id: "sprintboard",
+    action: "Switch team views",
+    contribution: "I built the React task board, including shared state, assignment filters and browser storage.",
+    source: [
+      ["Role filters","src/pages/TasksPage.jsx"],
+      ["Task context","src/context/TaskContext.jsx"],
+    ],
+    flow: [
+      ["Task", "A team member changes the status of an assigned task in the React interface."],
+      ["Context", "React Context keeps the task list and dashboard in sync with the new status."],
+      ["Storage", "Browser local storage preserves the prototype’s data across page reloads."],
+      ["Views", "Managers see the team overview. Contributors see their assignments. These views simulate roles in the browser."],
+    ],
     title: "SprintBoard",
-    description:
-      "Responsive task and team management dashboard with authentication, protected routes, and role-based access.",
-    tech: [
-      "React",
-      "JavaScript",
-      "Tailwind CSS",
-      "React Router",
-      "Context API",
-    ],
-    features: [
-      "Protected Routes & Role-Based Access",
-      "Task and Member CRUD Operations",
-      "Search, Filtering, Pagination & Dark Mode",
-    ],
+    category: "Frontend · Productivity",
+    filters: ["Frontend"],
+    period: "Mar – Apr 2026",
+    role: "Personal project",
+    summary: "A team dashboard for assigning work, filtering a busy task list and following tasks through to completion.",
+    tech: ["React", "Context API", "Tailwind CSS", "React Router"],
     live: "https://sprintboardv2-task-management-syste.vercel.app/",
-    github: "https://github.com/Dnyaneshwar7821/Sprintboardv2-Task_Management_System",
+    github: github + "/Sprintboardv2-Task_Management_System",
+    challenge: "Managers need an overview of the whole team. Contributors need a short list of the work assigned to them. I built a frontend prototype to explore both views.",
+    decisions: [
+      ["Two perspectives", "Admins manage tasks and team members. Contributors see their own assignments and can update the status of each task."],
+      ["Keeping the list manageable", "I combined search, filters and pagination with reusable React components and a responsive layout."],
+      ["A browser-only prototype", "React Context keeps views in sync. Local storage preserves demo state across reloads. The role and route controls illustrate the interface and would require server-side enforcement for production."],
+    ],
   },
-];
+]
 
-export default projects;
+export default projects

@@ -8,6 +8,11 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
+test-results/
+playwright-report/
+.env
+.env.*
+!.env.example
 dist
 dist-ssr
 *.local
@@ -22,3 +27,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+.next/
+next-env.d.ts
+*.tsbuildinfo
+backend/target/
+.vercel/

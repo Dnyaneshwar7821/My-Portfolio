@@ -1,0 +1,207 @@
+.about, .job-grid, .credentials, .contact-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7%; align-items: center }
+.about { grid-template-columns: 54% 37%; gap: 9% }
+.about .page-heading h1 { font-size: clamp(2.65rem,5.1vw,4.7rem) }
+.about p + p { margin-top: 18px }
+.about p a, .job-title div p { color: var(--accent) }
+.about p a { text-decoration: underline; text-underline-offset: 4px }
+.about p a:hover { color: var(--fg) }
+.about .actions { margin-top: 32px; gap: 22px }
+.portrait { position: relative; margin-right: 12px; isolation: isolate }
+.portrait::before { content: ""; position: absolute; inset: 0; background: linear-gradient(130deg,var(--accent),#452aac); border-radius: 30px; transform: rotate(4deg); z-index: -1; animation: frame-in .95s var(--ease); transition: transform .55s var(--ease) }
+@keyframes frame-in { from { transform: rotate(-5deg) } }
+.portrait:hover::before { transform: rotate(-3deg) }
+.portrait img { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; object-position: center 29%; border-radius: 28px; animation: photo-in .85s var(--ease) }
+@keyframes photo-in { from { clip-path: inset(0 0 100% round 28px) } to { clip-path: inset(0 round 28px) } }
+.portrait figcaption { position: absolute; left: -18px; bottom: 24px; padding: 13px 20px; border: 1px solid var(--strong); background: var(--panel); border-radius: 12px; box-shadow: 0 10px 30px #0b072e22; animation: appear .6s .42s var(--ease) backwards }
+.local-time { display: inline-flex; align-items: center; gap: 9px; font-size: .91rem }
+.local-time svg { color: var(--accent) }
+.education { margin-top: clamp(64px,8vw,124px); display: grid; grid-template-columns: 1fr 2fr; gap: 5% }
+.education li { display: flex; gap: 18px; align-items: flex-start; padding: 23px 0; border-top: 1px solid var(--border) }
+.education li > svg { color: var(--accent) }
+.education li > strong { font-size: .95rem; font-weight: 590; margin-left: auto; color: var(--accent) }
+.education h3 { margin: 8px 0; font-size: clamp(1.15rem,1.7vw,1.5rem) }
+
+.job-title { display: flex; gap: 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 35px }
+.job-title p { font-size: 1.15rem; margin-top: 8px }
+.job-title h2, .skill-detail h2, .github-head h2 { font-size: clamp(1.6rem,2.8vw,2.6rem) }
+.job-grid { margin-bottom: 26px; align-items: stretch }
+.contributions { align-self: center }
+.contributions > div { border-top: 1px solid var(--border) }
+.contributions button { display: flex; align-items: center; gap: 16px; width: 100%; text-align: left; padding: 24px 0; font-size: clamp(1.07rem,1.7vw,1.4rem); font-weight: 630; letter-spacing: -.025em }
+.contributions button svg:first-child { color: var(--accent) }
+.contributions button svg:last-child { margin-left: auto; transition: transform .35s }
+.contributions button:is([aria-expanded="true"],:hover) { color: var(--accent) }
+.contributions button[aria-expanded="true"] svg:last-child { transform: rotate(-180deg) }
+.work-detail { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .45s var(--ease), margin .45s var(--ease); margin: 0 0 24px 40px }
+.work-detail p { overflow: hidden }
+.work-detail[aria-hidden="true"] { grid-template-rows: 0fr; margin-bottom: 0 }
+.trace, .skill-detail, .contact-form, .github-block { background: radial-gradient(ellipse at 80% 10%,var(--wash),transparent 75%), var(--panel); border: 1px solid var(--border); border-radius: 24px }
+.trace { display: grid; justify-content: center; align-content: center; gap: 42px; padding: 36px 12px; background-image: radial-gradient(var(--border) 1px,transparent 1px), radial-gradient(ellipse,var(--wash),transparent); background-size: 16px 16px,100% }
+.trace div { display: flex; gap: 14px; align-items: center; border: 1px solid var(--strong); background: var(--elevated); padding: 15px 22px; border-radius: 14px; position: relative; font-weight: 550; animation: appear .55s calc(.12s * var(--i)) var(--ease) backwards }
+.trace div svg { color: var(--accent) }
+.trace div:not(:last-child)::before, .trace div:not(:last-child)::after { content: ""; position: absolute; top: 100%; left: 50%; width: 1px; height: 44px; background: var(--strong) }
+.trace div:not(:last-child)::after { width: 7px; height: 7px; margin-left: -3px; background: var(--accent); border-radius: 100%; box-shadow: 0 0 15px var(--accent); animation: signal 3s calc(1.3s * var(--i)) infinite }
+@keyframes signal { 0%,45%,100% { opacity: 0 } 8%,36% { opacity: 1 } 45%,100% { transform: translateY(37px) } }
+
+.skill-choices { display: flex; flex-wrap: wrap; gap: 8px }
+.skill-choices button { display: flex; align-items: center; gap: 9px; border-radius: 11px; padding: 13px 16px; font-weight: 550; color: var(--muted); border: 1px solid var(--border); font-size: .94rem }
+.skill-choices button:hover, .skill-choices button[aria-pressed="true"] { color: var(--accent); background: var(--wash); border-color: var(--accent) }
+.skill-detail { display: grid; grid-template-columns: 38% 1fr; align-items: center; gap: 6%; padding: clamp(28px,3vw,46px); margin: 24px 0 48px }
+.skill-detail p { margin: 15px 0 20px }
+.skill-detail [aria-live] { animation: appear .46s var(--ease) }
+.skill-detail .tags li { animation: appear .5s calc(var(--i) * .05s) var(--ease) backwards }
+.related { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 28px }
+.constellation { position: relative; width: min(100%,350px); justify-self: center; aspect-ratio: 1; background: radial-gradient(circle,#8956ff30,transparent 68%) }
+.constellation::before { content:""; position: absolute; inset: 11%; border-radius: 100%; border: 1px solid var(--border) }
+.constellation .hub, .constellation span { position: absolute; translate: -50% -50%; width: 19%; aspect-ratio: 1; border: 1px solid var(--strong); border-radius: 32%; background: var(--elevated); display: grid; place-items: center; animation: pop .67s var(--ease) calc(.09s * var(--i,0)) backwards }
+.constellation .hub { left: 50%; top: 50%; height: 25%; width: 25%; z-index: 1; border-color: var(--accent); padding: 5%; color: var(--accent) }
+.constellation span > svg { width: 50%; height: 50% }
+.constellation span:hover { color: var(--accent); scale: 1.1 }
+.ray { width: 100%; position: absolute; inset: 0; stroke: var(--accent); stroke-width: .48; stroke-dasharray: 2 4; animation: dash 3s linear infinite }
+@keyframes pop { from { opacity: 0; transform: scale(.5) rotate(-22deg) } }
+@keyframes dash { to { stroke-dashoffset: -24 } }
+
+.github-block { border-radius: 20px; border: 1px solid var(--border); padding: clamp(24px,3.5vw,50px); background: var(--panel) }
+.github-head, .repo, .repo span { display: flex; align-items: center; gap: 10px }
+.github-head { flex-wrap: wrap; justify-content: space-between; margin-bottom: 30px }
+.github-head h2 { display: flex; align-items: center; gap: 13px }
+.repo { border-top: 1px solid var(--border); gap: 28px; padding: 17px 0; color: var(--muted); font-size: .85rem }
+.repo:hover { color: var(--accent) }
+.repo strong { margin-right: auto; font-weight: 590; font-size: 1rem; overflow-wrap: anywhere }
+.repo span { gap: 6px; white-space: nowrap }
+.repo span:last-of-type { width: 90px }
+
+
+.awards { display: grid; gap: 14px }
+.awards button { display: flex; gap: 18px; align-items: center; border: 1px solid var(--border); padding: 24px; border-radius: 16px; text-align: left; font-weight: 600; font-size: clamp(1.06rem,1.65vw,1.38rem); letter-spacing: -.025em }
+.awards small { display: block; font-size: .9rem; font-weight: 440; color: var(--muted); margin-top: 4px; letter-spacing: normal }
+.awards button[aria-pressed="true"], .awards button:hover { border-color: var(--accent); color: var(--accent); background: var(--wash); transform: translateX(5px) }
+.credentials section { perspective: 1200px }
+.credential { text-align: center; border-radius: 24px; padding: clamp(32px,5vw,70px) 24px; color: white; position: relative; background: radial-gradient(ellipse at top left,color-mix(in srgb,var(--ink) 27%,transparent),transparent 60%),#161323; animation: award .62s var(--ease); margin: 0 0 24px }
+.credential::before { position: absolute; content: ""; inset: 12px; border-radius: 16px; border: 1px solid var(--ink); opacity: .4 }
+.credential p { color: var(--ink); font-weight: 500 }
+.credential h2 { margin: 15px 0 24px; font-size: clamp(1.65rem,3vw,2.7rem) }
+.credential strong { font-weight: 500 }
+.seal { display: grid; place-items: center; width: 84px; height: 84px; margin: auto auto 28px; border-radius: 50%; background: var(--ink); outline: 1px dashed var(--ink); outline-offset: 6px; color: #171322; animation: pop .55s .14s var(--ease) backwards }
+@keyframes award { from { opacity: 0; transform: rotateY(-28deg) translateY(12px) } }
+
+.contact .connections { gap: 16px; flex-wrap: wrap }
+.contact-grid { grid-template-columns: 40% minmax(0,1fr) }
+.contact .page-heading { margin-bottom: 24px }
+.contact .page-heading + p { max-width: 420px; font-size: 1.08rem }
+.letter { max-width: 340px; width: 90%; color: var(--accent); margin-top: 34px; overflow: visible }
+.letter > path { animation: dash 2s linear infinite }
+.plane { animation: send 4s ease-in-out infinite; transform-origin: 354px 50px }
+@keyframes send { 50% { transform: translate(16px,-10px) rotate(8deg) } }
+.email-row { display: flex; align-items: center; gap: 7px; font-weight: 580; font-size: clamp(.9rem,1.4vw,1.14rem); letter-spacing: -.025em; color: var(--accent); margin-top: 19px }
+.email-row a { overflow-wrap: anywhere }
+.email-row a:hover { text-decoration: underline }
+.email-row button { color: var(--muted) }
+.contact small { display: block; color: var(--muted); font-size: .81rem; min-height: 28px }
+.contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 21px 16px; align-content: start; align-items: center }
+.contact-form label { display: grid; min-width: 0; gap: 9px; font-size: .89rem; font-weight: 540 }
+.contact-form .full { grid-column: 1/-1 }
+.contact-form input, .contact-form textarea { border: 1px solid var(--strong); border-radius: 10px; background: var(--bg); padding: 13px 15px; font-size: 1rem; font-weight: 400; resize: vertical; width: 100%; min-width: 0 }
+.contact-form .button { justify-self: start; white-space: nowrap; font-size: .88rem; padding-inline: 16px }
+.contact-form small { min-height: 0 }
+footer { border-top: 1px solid var(--border) }
+.foot, .shortcut { display: flex; align-items: center; gap: 24px; color: var(--muted) }
+.foot { padding-block: 32px }
+.foot .monogram { color: var(--fg) }
+.foot .monogram svg { width: 48px }
+.foot small { margin-right: auto }
+.foot .icon-button { border-color: var(--border) }
+.shortcut { gap: 10px; font-size: .86rem }
+.shortcut:hover { color: var(--accent) }
+kbd { font: .77rem var(--mono); border: 1px solid var(--strong); padding: 4px 9px; border-radius: 6px }
+
+.contact-form { padding: clamp(20px,3.3vw,45px); grid-template-columns: repeat(2,minmax(0,1fr)) }
+.contact-form label { animation: appear .55s var(--ease) backwards }
+.contact-form label:nth-child(2) { animation-delay: .08s }
+.contact-form label:nth-child(3) { animation-delay: .16s }
+.contact-form label:nth-child(4) { animation-delay: .24s }
+.contact-form label:focus-within { color: var(--accent) }
+.contact-form :is(input,textarea) { transition: box-shadow .25s; color: var(--fg) }
+.contact-form :is(input,textarea):focus { box-shadow: 0 0 24px var(--wash) }
+.motion-control { display: inline-flex; align-items: center; gap: 7px; font-size: .86rem; min-height: 40px }
+.motion-control:hover { color: var(--accent) }
+@media (max-width: 1320px) {
+  .skill-choices { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)) }
+}
+@media (max-width: 720px) {
+  .skill-choices { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .skill-choices button { text-align: left; line-height: 1.3 }
+}
+@media (max-width: 950px) {
+  .contact-grid, .education { grid-template-columns: 1fr; gap: 36px }
+  .contact .contact-grid > div { position: relative }
+  .letter { position: absolute; top: 0; right: 2%; width: min(32%,155px); margin: 0 }
+  .skill-choices button { font-size: .86rem; padding: 12px; gap: 7px }
+  .repo { gap: 15px }
+  .foot { gap: 14px }
+  .shortcut { display: none }
+  .credentials, .job-grid { gap: 4% }
+}
+@media (max-width: 760px) {
+  .about, .job-grid, .credentials, .skill-detail { grid-template-columns: 1fr; gap: 32px }
+  .portrait { width: 86%; max-width: 390px; justify-self: center; margin: 10px 0 }
+  .education li { flex-wrap: wrap; gap: 8px }
+  .education li div { width: calc(100% - 34px) }
+  .education li strong { margin-left: 32px }
+  .skill-choices button { padding: 10px 8px; font-size: .8rem }
+  .skill-detail { padding: 20px }
+  .constellation { width: min(75%,230px) }
+  .awards { gap: 10px }
+  .awards button { padding: 12px 16px }
+  .job-title { gap: 8px; margin-bottom: 20px }
+  .contributions button { gap: 10px }
+  .work-detail { margin-left: 0 }
+  .trace { padding-block: 22px }
+  .foot small { font-size: .78rem }
+  .foot .motion-control span { display: none }
+  .foot .motion-control { justify-content: center; width: 38px }
+  .repo { display: grid; grid-template-columns: auto auto 1fr auto; gap: 8px 16px; font-size: .78rem }
+  .repo strong { grid-column: 1/4; font-size: .94rem }
+  .repo > svg { grid-column: 4; grid-row: 1 }
+  .contact-form { grid-template-columns: 1fr; gap: 16px }
+}
+@media (max-width: 460px) {
+  .foot .monogram { display: none }
+  .foot .motion-control span { display: inline }
+  .foot .motion-control { width: auto; font-size: .72rem }
+  .letter { top: -14px; width: 25% }
+  .contact .connections { flex-wrap: wrap; gap: 12px }
+  .contact .local-time { padding-left: 12px; font-size: .82rem }
+  .about .actions { gap: 14px }
+}
+@media (max-width: 370px) {
+  .foot .motion-control span { display: none }
+  .foot .motion-control { width: 34px }
+}
+
+.journey {margin-block:clamp(54px,7vw,104px)}
+.journey [role=group] {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:30px 0 24px}
+.journey button {position:relative;padding:18px 8px 6px 0;text-align:left;font:600 clamp(1rem,2vw,1.45rem)/1.35 var(--font);color:var(--muted);border-top:1px solid var(--strong)}
+.journey button:before {content:"";position:absolute;width:12px;height:12px;background:var(--bg);border:2px solid currentColor;border-radius:50%;top:-7px;left:0}
+.journey button[aria-pressed=true],.journey button:hover {color:var(--accent);border-color:currentColor}
+.journey button[aria-pressed=true]:before {background:var(--accent);box-shadow:0 0 0 6px var(--wash)}
+.journey button small {display:block;font:500 .82rem var(--mono);margin-bottom:8px}
+.journey [aria-live],.work-example {padding:clamp(18px,2.8vw,36px);background:var(--wash);border-radius:18px;animation:appear .45s var(--ease);margin-bottom:22px}
+.journey p,.work-example p {max-width:68ch;margin-top:10px}
+.journey .text-link {margin-top:20px}
+.work-example h3 {font-size:1.35rem}
+@media(max-width:760px){
+  .bio {display:contents}
+  .about .page-heading {margin-bottom:0}
+  .about .portrait {grid-row:2;max-width:305px}
+  .about {gap:14px}
+  .about .actions,.about p+p {margin-top:6px}
+  .journey button {font-size:.9rem}
+  .journey button small {font-size:.68rem;min-height:30px}
+}
+.footer-cta {display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 20px;padding-top:40px;font:600 clamp(1.6rem,3.2vw,3rem)/1.25 var(--font);letter-spacing:-.04em}
+.footer-cta a {font:italic 400 1.25em var(--serif);color:var(--accent)}
+.footer-cta a:hover {transform:translateX(5px)}
+.contact-form .actions .text-link {font-size:.85rem}
+.cv-links a:hover,.cv-project a:hover {text-decoration:underline}
+@media print{.cv-project{break-inside:avoid}.cv section:has(.cv-project){break-inside:auto}}
